@@ -424,15 +424,18 @@
   <h2>1. Relational Schema of the Database</h2>
 
   <p>
-    Forkcast is built on twelve relations. The schema below is the working DDL for the
-    project, written for PostgreSQL. Interfaces and <code>SERIAL</code> surrogate keys are
-    used throughout so that no natural key has to be propagated as a foreign key.
+    Forkcast is planned around eleven relations. The proposed schema below uses SQLite
+    syntax; Django models and migrations define the implemented database tables.
+    <code>INTEGER PRIMARY KEY</code> supplies generated surrogate keys. Lists and
+    notification settings are stored as JSON text, with Django JSON fields used for
+    structured data. Enable <code>PRAGMA foreign_keys = ON</code> for direct SQLite
+    connections; Django enables foreign key enforcement automatically.
   </p>
 
 <pre class="sql"><code>-- Core user table. ISA collapsed into one table with a role flag
 -- instead of three separate tables.
 CREATE TABLE Student (
-    student_id   SERIAL PRIMARY KEY,
+    student_id   INTEGER PRIMARY KEY,
     name         VARCHAR(100) NOT NULL,
     email        VARCHAR(100) NOT NULL UNIQUE,
     year         VARCHAR(20),
@@ -440,18 +443,18 @@ CREATE TABLE Student (
     role         VARCHAR(20) NOT NULL DEFAULT 'regular', -- 'regular' or 'admin'
     admin_privileges       VARCHAR(100),   -- set only when role = 'admin'
     profile_visibility     VARCHAR(20) DEFAULT 'public',
-    notification_settings  JSONB
+    notification_settings  TEXT
 );
 
 CREATE TABLE DiningHall (
-    dining_hall_id SERIAL PRIMARY KEY,
+    dining_hall_id INTEGER PRIMARY KEY,
     name           VARCHAR(100) NOT NULL UNIQUE,
     location       VARCHAR(200),
     hours          VARCHAR(200)
 );
 
 CREATE TABLE Menu (
-    menu_id        SERIAL PRIMARY KEY,
+    menu_id        INTEGER PRIMARY KEY,
     dining_hall_id INT NOT NULL REFERENCES DiningHall(dining_hall_id),
     date           DATE NOT NULL,
     meal_period    VARCHAR(20) NOT NULL,
@@ -460,11 +463,11 @@ CREATE TABLE Menu (
 );
 
 CREATE TABLE Dish (
-    dish_id     SERIAL PRIMARY KEY,
+    dish_id     INTEGER PRIMARY KEY,
     name        VARCHAR(150) NOT NULL,
     category    VARCHAR(50),
-    ingredients TEXT[],
-    allergens   TEXT[]
+    ingredients TEXT,
+    allergens   TEXT
 );
 
 CREATE TABLE MenuDish (
@@ -474,42 +477,43 @@ CREATE TABLE MenuDish (
 );
 
 CREATE TABLE Rating (
-    rating_id    SERIAL PRIMARY KEY,
+    rating_id    INTEGER PRIMARY KEY,
     student_id   INT NOT NULL REFERENCES Student(student_id),
     dish_id      INT NOT NULL REFERENCES Dish(dish_id),
     menu_id      INT REFERENCES Menu(menu_id),  -- ties a rating to a specific day/serving
     score        NUMERIC(3,1) NOT NULL,
     is_synthetic BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at   TIMESTAMP NOT NULL DEFAULT now(),
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (student_id, dish_id, menu_id)
 );
 
 -- With media/Giphy attachments, this is the comments advanced function
 CREATE TABLE Comment (
-    comment_id        SERIAL PRIMARY KEY,
+    comment_id        INTEGER PRIMARY KEY,
     student_id        INT NOT NULL REFERENCES Student(student_id),
     dish_id           INT REFERENCES Dish(dish_id),
     content            TEXT NOT NULL,
-    media_urls         TEXT[],   -- image and Giphy links attached to this comment
-    created_at          TIMESTAMP NOT NULL DEFAULT now()
+    media_urls         TEXT,   -- image and Giphy links attached to this comment
+    created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 
 CREATE TABLE DishSuggestion (
-    suggestion_id SERIAL PRIMARY KEY,
+    suggestion_id INTEGER PRIMARY KEY,
     student_id    INT NOT NULL REFERENCES Student(student_id),
     content       TEXT NOT NULL,
     upvotes       INT NOT NULL DEFAULT 0,
     downvotes     INT NOT NULL DEFAULT 0,
-    created_at    TIMESTAMP NOT NULL DEFAULT now()
+    created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- One optional survey per student; list fields contain JSON arrays.
 CREATE TABLE Survey (
-    survey_id            SERIAL PRIMARY KEY,
+    survey_id            INTEGER PRIMARY KEY,
     student_id           INT NOT NULL UNIQUE REFERENCES Student(student_id),
     date_taken           DATE NOT NULL,
-    dietary_restrictions TEXT[],
-    favorite_cuisines    TEXT[],
+    dietary_restrictions TEXT,
+    favorite_cuisines    TEXT,
     other_preferences    TEXT
 );
 
@@ -519,7 +523,7 @@ CREATE TABLE DishPreference (
     student_id       INT REFERENCES Student(student_id),
     dish_id          INT REFERENCES Dish(dish_id),
     preference_score NUMERIC(5,3) NOT NULL,  -- time-weighted R_u,X
-    last_updated     TIMESTAMP NOT NULL DEFAULT now(),
+    last_updated     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (student_id, dish_id)
 );
 
@@ -528,7 +532,7 @@ CREATE TABLE DishCorrelation (
     dish_id_2          INT REFERENCES Dish(dish_id),
     correlation        NUMERIC(5,4) NOT NULL,   -- rho_XY
     shared_rater_count INT NOT NULL,            -- n_XY
-    last_updated       TIMESTAMP NOT NULL DEFAULT now(),
+    last_updated       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (dish_id_1, dish_id_2),
     CHECK (dish_id_1 &lt; dish_id_2)  -- store each unordered pair once
 );</code></pre>
@@ -674,7 +678,7 @@ CREATE TABLE DishCorrelation (
 
   <div class="card">
     <h4>Database</h4>
-    <p>PostgreSQL</p>
+    <p>SQLite, stored locally in <code>forkcast/db.sqlite3</code> and accessed through the Django ORM.</p>
 
     <h4>Software platforms/languages</h4>
     <dl class="functions">

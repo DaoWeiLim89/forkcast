@@ -4,9 +4,158 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Forkcast</title>
+    <link rel="stylesheet" href="/src/styles/plain.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <header class="site-header">
+      <a class="brand" href="/">Forkcast</a>
+      <span>Notre Dame Dining</span>
+      <div class="account">
+        <span id="account-status" role="status" hidden></span>
+        <a href="/sign-in" id="sign-in-link">Sign in</a>
+        <a href="/sign-up" id="sign-up-link">Create account</a>
+        <button type="button" id="open-preferences" data-open-survey hidden>Dining preferences</button>
+        <button type="button" id="sign-out" hidden>Sign out</button>
+      </div>
+    </header>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/menus">Menus</a>
+      <a href="/dishes">Dishes</a>
+      <a href="/reviews">Ratings &amp; comments</a>
+      <a href="/suggestions">Suggestions</a>
+      <a href="/recommendations">Recommendations</a>
+    </nav>
+    <p id="global-message" class="notice" role="status" hidden></p>
+    <noscript><p>Enable JavaScript to use account forms and navigate this app.</p></noscript>
+    <main id="main" tabindex="-1">
+      <section data-page="/">
+        <h1>Welcome to Forkcast!</h1>
+        <p>Find dining hall meals, share your preferences, and review dishes.</p>
+        <div class="cards">
+          <article><h2>Dining hall menus</h2><p>Explore meals at North and South Dining Hall.</p><a href="/menus">View menus</a></article>
+          <article><h2>Your preferences</h2><p>Tell us about dietary restrictions and cuisines you enjoy.</p><button type="button" data-open-survey>Edit dining preferences</button></article>
+          <article><h2>Dish reviews</h2><p>Rate a meal or leave a comment for other students.</p><a href="/reviews">View ratings &amp; comments</a></article>
+        </div>
+      </section>
+
+      <section data-page="/sign-in" hidden>
+        <h1>Sign in</h1>
+        <p>Use the email and password you registered with.</p>
+        <form id="sign-in-form" class="narrow">
+          <label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required />
+          <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required />
+          <p class="form-message" role="alert" hidden></p>
+          <button type="submit">Sign in</button>
+        </form>
+        <p><a href="/sign-up">Create an account</a> · <a href="/menus">Browse as a guest</a></p>
+      </section>
+
+      <section data-page="/sign-up" hidden>
+        <h1>Create an account</h1>
+        <form id="sign-up-form" class="narrow">
+          <label for="signup-email">Email</label><input id="signup-email" name="email" type="email" autocomplete="email" required />
+          <label for="signup-username">Username</label><input id="signup-username" name="username" autocomplete="username" maxlength="150" required />
+          <label for="signup-password">Password</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-help" required />
+          <p id="password-help" class="muted">Use at least 8 characters. Avoid common passwords, numbers only, and your personal details.</p>
+          <p class="form-message" role="alert" hidden></p>
+          <button type="submit">Create account</button>
+        </form>
+        <p>Already registered? <a href="/sign-in">Sign in</a></p>
+      </section>
+
+      <section data-page="/menus" hidden>
+        <div class="menu-heading"><div><h1>Dining hall menus</h1></div><div><label for="hall">Dining hall</label><select id="hall" disabled><option>Loading halls…</option></select></div></div>
+        <div class="menu-toolbar">
+          <div id="meal-tabs" class="meal-tabs" role="group" aria-label="Meal period"></div>
+          <div class="date-controls"><button type="button" id="previous-date" aria-label="Previous day">&#8592;</button><div><label for="menu-date">Menu date</label><input id="menu-date" type="date" required /></div><button type="button" id="next-date" aria-label="Next day">&#8594;</button><p id="menu-date-label" aria-live="polite"></p></div>
+        </div>
+        <p data-survey-prompt hidden><button type="button" class="text-button" data-open-survey>Fill out the preference survey</button> to help us know what you like</p>
+        <div id="menu-content" aria-live="polite"></div>
+      </section>
+      <section data-page="/dishes" hidden>
+        <h1>Browse dishes</h1>
+        <form id="dish-search-form" class="filters"><div class="dish-search-field"><label for="dish-search">Dish name</label><input id="dish-search" type="search" placeholder="Search dishes" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dish-suggestions" /><ul id="dish-suggestions" role="listbox" aria-label="Matching dish names" hidden></ul></div><button type="submit">Search</button></form>
+        <p id="dish-count" role="status"></p><div id="dish-results"></div>
+        <div class="pagination"><button type="button" id="dishes-prev">Previous</button><button type="button" id="dishes-next">Next</button></div>
+      </section>
+      <section data-page="/dish" hidden><h1>Dish details</h1><p><a href="/menus">&#8592; Back to menus</a></p><div id="dish-page-content"></div></section>
+
+      <section data-page="/reviews" hidden>
+        <h1>Ratings &amp; comments</h1><p>Choose a dish from a menu to leave a rating or comment. You can update or delete your own review.</p><p><a href="/menus">Browse menus</a> · <a href="/dishes">Find a dish</a></p><div id="reviews-list" aria-live="polite"></div>
+      </section>
+      <section data-page="/suggestions" hidden>
+        <h1>Dish suggestions</h1>
+        <form id="suggestion-form" class="narrow"><label for="suggestion">What would you like to see on the menu?</label><textarea id="suggestion" name="content" rows="3" maxlength="2000" required></textarea><button type="submit">Submit suggestion</button><p id="suggestion-status" role="status"></p></form>
+        <div id="suggestions-list" aria-live="polite"></div>
+      </section>
+      <section data-page="/recommendations" hidden>
+        <h1>Recommended for you</h1><p id="survey-prompt" hidden><button type="button" class="text-button" data-open-survey>Fill out the preference survey</button> to help us know what you like</p><div id="recommendations-list" aria-live="polite"></div>
+      </section>
+
+      <section data-page="/not-found" hidden><h1>Page not found</h1><a href="/">Return home</a></section>
+    </main>
+    <dialog id="dish-dialog" class="dish-dialog" aria-labelledby="dish-dialog-title"><div class="dialog-heading"><h2 id="dish-dialog-title">Dish information</h2><button type="button" id="close-dish">Close</button></div><div id="dish-dialog-content"></div></dialog>
+    <dialog id="login-dialog" aria-labelledby="login-title" aria-describedby="login-description">
+      <h2 id="login-title">Sign in to continue</h2>
+      <p id="login-description">Sign in to leave reviews, save preferences, suggest dishes, and vote.</p>
+      <p><a id="dialog-sign-in" href="/sign-in">Sign in</a> · <a id="dialog-sign-up" href="/sign-up">Create an account</a></p>
+      <button type="button" id="close-dialog">Keep browsing</button>
+    </dialog>
+    <dialog id="survey-dialog" aria-labelledby="survey-dialog-title">
+      <div class="dialog-heading"><h2 id="survey-dialog-title" tabindex="-1" autofocus>Complete your preference survey</h2><button type="button" id="close-survey">Not now</button></div>
+        <p id="survey-status" class="notice" role="status">Checking your account…</p>
+        <p id="survey-login" hidden><a href="/sign-in?next=%2F%3Fsurvey%3D1">Sign in to fill out your survey</a> or <a href="/sign-up?next=%2F%3Fsurvey%3D1">create an account</a>.</p>
+        <button id="survey-retry" type="button" hidden>Retry loading survey</button>
+        <form id="survey-form" class="narrow">
+          <fieldset id="survey-fields" disabled>
+            <legend>Your dining preferences</legend>
+          <fieldset><legend>Dietary restrictions</legend>
+            <label class="choice"><input type="checkbox" name="diet" value="vegetarian" /> Vegetarian</label>
+            <label class="choice"><input type="checkbox" name="diet" value="vegan" /> Vegan</label>
+            <label class="choice"><input type="checkbox" name="diet" value="gluten-free" /> Gluten-free</label>
+            <label class="choice"><input type="checkbox" name="diet" value="dairy-free" /> Dairy-free</label>
+            <label class="choice"><input type="checkbox" name="diet" value="nut-free" /> Nut-free</label>
+          </fieldset>
+          <fieldset><legend>Food allergies</legend>
+            <p class="muted">Select any that apply.</p>
+            <label class="choice"><input type="checkbox" name="allergy" value="Dairy" /> Milk / dairy</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Egg" /> Eggs</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Fish" /> Fish</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Shellfish" /> Shellfish</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Peanuts" /> Peanuts</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Tree Nuts" /> Tree nuts</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Soy" /> Soy</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Wheat" /> Wheat</label>
+            <label class="choice"><input type="checkbox" name="allergy" value="Sesame" /> Sesame</label>
+          </fieldset>
+          <fieldset><legend>Favorite cuisines</legend>
+            <label class="choice"><input type="checkbox" name="cuisine" value="American" /> American</label>
+            <label class="choice"><input type="checkbox" name="cuisine" value="Italian" /> Italian</label>
+            <label class="choice"><input type="checkbox" name="cuisine" value="Mexican" /> Mexican</label>
+            <label class="choice"><input type="checkbox" name="cuisine" value="Indian" /> Indian</label>
+            <label class="choice"><input type="checkbox" name="cuisine" value="Chinese" /> Chinese</label>
+            <label class="choice"><input type="checkbox" name="cuisine" value="Mediterranean" /> Mediterranean</label>
+          </fieldset>
+          <label for="disliked-ingredients">Which foods or ingredients do you avoid?</label>
+          <textarea id="disliked-ingredients" name="disliked_ingredients" rows="2" maxlength="4000" placeholder="For example: mushrooms, olives, cilantro" aria-describedby="dislikes-help"></textarea>
+          <p id="dislikes-help" class="muted">Separate items with commas or new lines.</p>
+          <label for="spice-preference">How spicy do you like your food?</label>
+          <select id="spice-preference" name="spice_preference"><option value="any">No preference</option><option value="none">Not spicy</option><option value="mild">Mild</option><option value="medium">Medium</option><option value="hot">Hot</option></select>
+          <fieldset><legend>What matters most when choosing a meal?</legend>
+            <p class="muted">Choose up to three.</p>
+            <label class="choice"><input type="checkbox" name="priority" value="taste" /> Taste</label>
+            <label class="choice"><input type="checkbox" name="priority" value="protein" /> Plenty of protein</label>
+            <label class="choice"><input type="checkbox" name="priority" value="vegetables" /> More vegetables</label>
+            <label class="choice"><input type="checkbox" name="priority" value="variety" /> Trying different foods</label>
+            <label class="choice"><input type="checkbox" name="priority" value="convenience" /> Quick and convenient</label>
+          </fieldset>
+          <label for="preferences">Anything else we should know?</label><textarea id="preferences" name="other_preferences" rows="3" maxlength="4000" placeholder="Other allergies, restrictions, or dining preferences"></textarea>
+          <button id="survey-submit" type="submit">Save survey</button>
+          </fieldset>
+        </form>
+    </dialog>
+
+    <script type="module" src="/src/plain.js"></script>
   </body>
 </html>

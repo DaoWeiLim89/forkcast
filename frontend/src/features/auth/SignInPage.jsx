@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "./AuthProvider";
+import { signIn } from "./api";
 
 export default function SignInPage() {
   const { user, setUser } = useAuth();

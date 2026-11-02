@@ -138,6 +138,17 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 
+# Vite forwards browser requests to Django while preserving their frontend origin.
+# Trust the local development URLs only in debug mode; deployed origins are explicit.
+CSRF_TRUSTED_ORIGINS = env_list(
+    "CSRF_TRUSTED_ORIGINS",
+    ",".join(
+        f"http://{host}:{port}"
+        for host in ("localhost", "127.0.0.1")
+        for port in (5173, 5174, 5175)
+    ) if DEBUG else "",
+)
+
 
 # Email
 

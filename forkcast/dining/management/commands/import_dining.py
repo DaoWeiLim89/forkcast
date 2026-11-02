@@ -1,20 +1,12 @@
 import csv
 from pathlib import Path
 from datetime import date
-from decimal import Decimal
 import json
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from dining.models import Dish, Menu, DiningHall, MenuItem
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": Path(__file__).resolve().parents[4] / "db.sqlite3",
-    }
-}
 
 foods_csv_path = (
     Path(__file__).resolve().parents[4]
@@ -66,85 +58,48 @@ numeric_fields = [
 csv.field_size_limit(10_000_000)
 
 class Command(BaseCommand):
-    help = "Import dining data from Nutrislice demo"
+    help = "Import the archived Nutrislice dishes, halls, menus, and menu items"
 
     @transaction.atomic
     def handle(self, *args, **options):
-        self.stdout.write("Importing dining data from Nutrislice demo...")
-        self.import_foods()
-        self.import_menus()
-        self.stdout.write("Done!")
-
-
-
-    def import_foods(self):
-
-        with Path(foods_csv_path).open(newline="", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
-
-            for row in reader:
-                defaults = {
-                    "food_id": row["food_id"],
-                    "name": row["name"],
-                    "ingredients": row["ingredients"],
-                    "description": row["description"],
-                    "serving_size_unit": row["serving_size_unit"],
-                    "diet_and_allergen_labels": [
-                        label.strip()
-                        for label in row["diet_and_allergen_labels"].split(";")
-                        if label.strip()
-                    ],
-                    "has_nutrition_info": parse_boolean(row["has_nutrition_info"]),
-                    "source_food_json": json.loads(row["source_food_json"] or "{}"),
-                }
-
-                defaults.update({
-                    field: parse_number(row[field])
-                    for field in numeric_fields
-                })
-
-                Dish.objects.update_or_create(
-                    food_version_id=row["food_version_id"],
-                    defaults=defaults,
+        dishes = []
+        with foods_csv_path.open(newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                values = {field: parse_number(row[field]) for field in numeric_fields}
+                values.update({field: row[field] for field in (
+                    "food_version_id", "food_id", "name", "description", "ingredients", "serving_size_unit"
+                )})
+                values.update(
+                    diet_and_allergen_labels=[x.strip() for x in row["diet_and_allergen_labels"].split(";") if x.strip()],
+                    has_nutrition_info=parse_boolean(row["has_nutrition_info"]),
+                    source_food_json=json.loads(row["source_food_json"] or "{}"),
                 )
-
-
-    def import_menus(self):
-        with Path(menus_occurrences_csv_path).open(newline='', encoding='utf-8') as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                hall, _ = DiningHall.objects.update_or_create(
-                    hall_id = row["hall_id"],
-                    defaults = {
-                        "name": row["hall"],
-                    },
-                )
-                menu, _ = Menu.objects.update_or_create(
-                    date = date.fromisoformat(row["date"]),
-                    dining_hall=hall,
-                    meal_id=row["meal_id"],
-                    defaults={
-                        "meal": row["meal"],
-                    },
-                )
-
-                dish = Dish.objects.get(
-                    food_version_id=row["food_version_id"],
-                )
-
-                MenuItem.objects.update_or_create(
-                    menu=menu,
-                    menu_item_id=row["menu_item_id"],
-                    station_id=row["station_id"],
-                    defaults={
-                        "dish": dish,
-                        "station": row["station"],
-                        "name": row["name"],
-                        "source_last_updated": row["source_last_updated"],
-                        "source_url": row["source_url"],
-                        "source_item_json": json.loads(
-                            row["source_item_json"] or "{}"
-                        ),
-                    },
-                )
-        
+                dishes.append(Dish(**values))
+        fields = [f.name for f in Dish._meta.fields if f.name not in ("id", "food_version_id")]
+        Dish.objects.bulk_create(dishes, batch_size=200, update_conflicts=True,
+                                 update_fields=fields, unique_fields=["food_version_id"])
+        dish_ids = dict(Dish.objects.values_list("food_version_id", "pk"))
+        halls = {hall.hall_id: hall for hall in DiningHall.objects.all()}
+        menus = {(str(m.date), m.dining_hall_id, m.meal_id): m for m in Menu.objects.all()}
+        items = []
+        with menus_occurrences_csv_path.open(newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                if row["hall_id"] not in halls:
+                    halls[row["hall_id"]], _ = DiningHall.objects.get_or_create(
+                        hall_id=row["hall_id"], defaults={"name": row["hall"]})
+                hall = halls[row["hall_id"]]
+                key = (row["date"], hall.pk, row["meal_id"])
+                if key not in menus:
+                    menus[key], _ = Menu.objects.get_or_create(
+                        date=date.fromisoformat(row["date"]), dining_hall=hall,
+                        meal_id=row["meal_id"], defaults={"meal": row["meal"]})
+                values = {field: row[field] for field in (
+                    "menu_item_id", "station_id", "station", "name", "source_last_updated", "source_url")}
+                items.append(MenuItem(menu=menus[key], dish_id=dish_ids[row["food_version_id"]],
+                                      source_item_json=json.loads(row["source_item_json"] or "{}"), **values))
+        fields = [f.name for f in MenuItem._meta.fields if f.name not in ("id", "menu", "dish", "station_id")]
+        MenuItem.objects.bulk_create(items, batch_size=300, update_conflicts=True,
+                                     update_fields=fields, unique_fields=["menu", "dish", "station_id"])
+        self.stdout.write(self.style.SUCCESS(
+            f"Imported {Dish.objects.count()} dishes, {DiningHall.objects.count()} halls, "
+            f"{Menu.objects.count()} menus, {MenuItem.objects.count()} menu items."))

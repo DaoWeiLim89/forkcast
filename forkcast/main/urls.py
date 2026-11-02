@@ -16,8 +16,24 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from users.views import survey
+from dining import api as dining_api
+from feedback import api as feedback_api
+from recommendations.views import index as recommendations
 
 urlpatterns = [
+    path("api/dining/metadata/", dining_api.metadata),
+    path("api/menus/", dining_api.menus),
+    path("api/dishes/", dining_api.dishes),
+    path("api/dishes/<int:pk>/", dining_api.dish_detail),
+    path("api/reviews/", feedback_api.reviews),
+    path("api/reviews/<int:pk>/", feedback_api.delete_review),
+    path("api/suggestions/", feedback_api.suggestions),
+    path("api/suggestions/<int:pk>/", feedback_api.suggestion_detail),
+    path("api/suggestions/<int:pk>/vote/", feedback_api.vote),
+    path("api/recommendations/", recommendations),
+    path("api/survey/", survey, name="survey"),
+    path("api/auth/", include("users.urls")),
     path("users/", include("users.urls")),
     path("dining/", include("dining.urls")),
     path("feedback/", include("feedback.urls")),

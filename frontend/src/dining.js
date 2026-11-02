@@ -1,0 +1,160 @@
+import {api} from './api/data.js';
+import {dishAutocomplete} from './autocomplete.js';
+const $ = selector => document.querySelector(selector);
+const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const empty = text => `<p class="empty">${escape(text)}</p>`;
+const rating = dish => dish.average_rating == null ? 'No ratings yet' : `${Number(dish.average_rating).toFixed(1)} / 5 · ${dish.rating_count} rating${dish.rating_count === 1 ? '' : 's'}`;
+const dishRow = dish => `<button type="button" class="dish-row" data-open-dish="${dish.id}"><span><strong>${escape(dish.name)}</strong><span class="dish-labels">${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join('')}</span></span><span class="muted">${dish.calories == null ? '' : `${escape(dish.calories)} cal`} <span aria-hidden="true">›</span></span></button>`;
+
+export function createDining({getUser, requireLogin, report}) {
+  let meta = null, metadataPromise = null, meal = 'Dinner', offset = 0, query = '';
+  let menuVersion = 0, searchVersion = 0, detailVersion = 0, pageVersion = 0;
+  const modal = $('#dish-dialog');
+  $('#close-dish').addEventListener('click', () => { detailVersion++; modal.close(); });
+
+  async function metadata() {
+    if (meta) return meta;
+    if (!metadataPromise) metadataPromise = api('dining/metadata/').then(data => {
+      meta = data;
+      $('#hall').replaceChildren(...data.halls.map(hall => new Option(hall.name, hall.hall_id)));
+      $('#hall').disabled = false;
+      const supported = ['Breakfast','Lunch','Dinner','Brunch'].filter(name => data.meals.includes(name));
+      const extra = data.meals.filter(name => !supported.includes(name));
+      $('#meal-tabs').innerHTML = [...supported, ...extra].map(name => `<button type="button" data-menu-meal="${escape(name)}" aria-pressed="${name === meal}">${escape(name)}</button>`).join('');
+      $('#menu-date').value = data.last_date || '';
+      return data;
+    }).catch(error => { metadataPromise = null; throw error; });
+    return metadataPromise;
+  }
+
+  async function loadMenu() {
+    const version = ++menuVersion;
+    $('#menu-content').innerHTML = '<p role="status">Loading menu…</p>';
+    try {
+      await metadata();
+      if (!$('#menu-date').value) { $('#menu-content').innerHTML = empty('No menus available.'); return; }
+      const selectedDate = $('#menu-date').value;
+      $('#menu-date-label').textContent = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(`${selectedDate}T12:00:00Z`));
+      document.querySelectorAll('[data-menu-meal]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.menuMeal === meal)));
+      const params = new URLSearchParams({date:selectedDate,hall:$('#hall').value,meal});
+      const data = await api(`menus/?${params}`);
+      if (version !== menuVersion) return;
+      $('#menu-content').innerHTML = data.menus.length ? data.menus.map(menu => `<h2>${escape(menu.hall)} · ${escape(menu.meal)}</h2><div class="stations">${menu.stations.map((station,index) => `<details ${index === 0 ? 'open' : ''}><summary>${escape(station.name)} <span class="muted">${station.dishes.length}</span></summary>${station.dishes.map(dishRow).join('')}</details>`).join('')}</div>`).join('') : empty('No menu available for this selection. Try another date or meal.');
+    } catch (error) { if (version === menuVersion) $('#menu-content').innerHTML = empty(error.message); }
+  }
+  $('#hall').addEventListener('change', loadMenu);
+  $('#menu-date').addEventListener('change', () => { if ($('#menu-date').validity.valid && $('#menu-date').value) loadMenu(); });
+  for (const [id, change] of [['previous-date',-1],['next-date',1]]) $("#"+id).addEventListener('click', () => {
+    if (!$('#menu-date').value) return;
+    const date = new Date(`${$('#menu-date').value}T12:00:00Z`);
+    date.setUTCDate(date.getUTCDate()+change);
+    $('#menu-date').value = date.toISOString().slice(0,10); loadMenu();
+  });
+
+  async function searchDishes() {
+    const version = ++searchVersion;
+    $('#dish-results').innerHTML = '<p role="status">Loading dishes…</p>';
+    try {
+      const data = await api(`dishes/?${new URLSearchParams({q:query,offset})}`);
+      if (version !== searchVersion) return;
+      $('#dish-count').textContent = `${data.count} dishes${data.count ? ` · showing ${offset+1}–${Math.min(offset+30,data.count)}` : ''}`;
+      $('#dish-results').innerHTML = data.results.map(dishRow).join('') || empty('No dishes match your search.');
+      $('#dishes-prev').disabled = offset === 0;
+      $('#dishes-next').disabled = offset+30 >= data.count;
+    } catch (error) { if (version === searchVersion) $('#dish-results').innerHTML = empty(error.message); }
+  }
+  const autocomplete = dishAutocomplete($('#dish-search'), $('#dish-suggestions'), value => {
+    query=value;offset=0;searchDishes();
+  });
+  $('#dish-search-form').addEventListener('submit', event => {event.preventDefault();autocomplete.close();query=$('#dish-search').value;offset=0;searchDishes();});
+  $('#dishes-prev').addEventListener('click',()=>{offset=Math.max(0,offset-30);searchDishes();});
+  $('#dishes-next').addEventListener('click',()=>{offset+=30;searchDishes();});
+
+  function reviewMarkup(review) {
+    return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score == null ? 'Comment' : `${review.score} / 5`}</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.content)}</p>${review.media_url ? `<a href="${escape(review.media_url)}" target="_blank" rel="noopener noreferrer">View attachment</a>` : ''}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
+  }
+  async function openDish(id, target = '#dish-dialog-content') {
+    const version = ++detailVersion;
+    const container = $(target);
+    container.innerHTML = '<p role="status">Loading dish…</p>';
+    if (target === '#dish-dialog-content' && !modal.open) modal.showModal();
+    try {
+      const [dish, data] = await Promise.all([api(`dishes/${id}/`), api(`reviews/?dish=${id}`)]);
+      if (version !== detailVersion) return;
+      const own = dish.my_review;
+      const nutrition = Object.entries(dish.nutrition).filter(([,value]) => value != null).map(([key,value]) => {
+        const [unit,...name] = key.split('_');
+        return `<div class="nutrition-row"><span>${escape(name.join(' '))}</span><strong>${escape(value)} ${escape(unit)}</strong></div>`;
+      }).join('');
+      container.innerHTML = `<h2>${escape(dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p></div><div><h3>Student reviews</h3><p>${escape(rating(dish))}</p>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score"><option value="">Comment only</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${own?.score === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="content" maxlength="4000" rows="3">${escape(own?.content || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}</div></div><h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}`;
+    } catch(error) { if(version === detailVersion) container.innerHTML=empty(error.message); }
+  }
+
+  async function loadReviews() {
+    const version = ++pageVersion;
+    $('#reviews-list').innerHTML='<p>Loading reviews…</p>';
+    try { const data=await api('reviews/'); if(version===pageVersion) $('#reviews-list').innerHTML=data.reviews.map(reviewMarkup).join('')||empty('No reviews yet. Choose a dish to leave the first one.'); }
+    catch(error){if(version===pageVersion) $('#reviews-list').innerHTML=empty(error.message);}
+  }
+  async function loadSuggestions() {
+    const version = ++pageVersion;
+    $('#suggestions-list').innerHTML='<p>Loading suggestions…</p>';
+    try {
+      const data=await api('suggestions/'); if(version!==pageVersion)return;
+      $('#suggestions-list').innerHTML=data.suggestions.map(s=>`<article class="review"><strong>${escape(s.author)}</strong><p class="user-text">${escape(s.content)}</p><div class="vote-controls"><button type="button" data-vote="1" data-suggestion="${s.id}" aria-pressed="${s.my_vote===1}">Upvote</button><span>${s.score} votes</span><button type="button" data-vote="-1" data-suggestion="${s.id}" aria-pressed="${s.my_vote===-1}">Downvote</button>${s.is_owner?`<button type="button" data-edit-suggestion="${s.id}">Edit</button><button type="button" data-delete-suggestion="${s.id}">Delete</button>`:''}</div></article>`).join('')||empty('No suggestions yet. Add a dish you would like to see.');
+    }catch(error){if(version===pageVersion)$('#suggestions-list').innerHTML=empty(error.message);}
+  }
+  let editingSuggestion=null;
+  $('#suggestion-form').addEventListener('submit', async event=>{
+    event.preventDefault();if(!getUser()){requireLogin('/suggestions');return;}
+    const button=event.target.querySelector('button');button.disabled=true;
+    try{
+      await api(editingSuggestion?`suggestions/${editingSuggestion}/`:'suggestions/',editingSuggestion?'PUT':'POST',{content:$('#suggestion').value});
+      editingSuggestion=null;event.target.reset();button.textContent='Submit suggestion';$('#suggestion-status').textContent='Suggestion saved.';await loadSuggestions();
+    }catch(error){$('#suggestion-status').textContent=error.message;}finally{button.disabled=false;}
+  });
+
+  async function loadRecommendations(){
+    const version=++pageVersion;
+    if(!getUser()){$('#recommendations-list').innerHTML='<p>Sign in to see recommendations based on your saved preferences and ratings.</p><a href="/sign-in?next=%2Frecommendations">Sign in</a>';return;}
+    $('#recommendations-list').innerHTML='<p>Finding dishes…</p>';
+    try{const data=await api('recommendations/');if(version!==pageVersion)return;$('#recommendations-list').innerHTML=data.results.map(d=>`<div class="recommended-dish">${dishRow(d)}${d.reason && d.reason !== 'From the latest archived menu' ? `<p class="muted">${escape(d.reason)}</p>` : ''}</div>`).join('')||empty('No dishes match your preferences.');}
+    catch(error){if(version===pageVersion)$('#recommendations-list').innerHTML=empty(error.message);}
+  }
+
+  document.addEventListener('submit',async event=>{
+    if(!event.target.matches('.review-form'))return;
+    event.preventDefault();if(!getUser()){requireLogin('/reviews');return;}
+    const form=event.target, button=form.querySelector('button'), values=new FormData(form);
+    button.disabled=true;
+    try{await api('reviews/','POST',{dish:Number(form.dataset.dish),score:values.get('score')?Number(values.get('score')):null,content:values.get('content'),media_url:values.get('media_url')});await openDish(form.dataset.dish,form.closest('#dish-page-content')?'#dish-page-content':'#dish-dialog-content');}
+    catch(error){form.querySelector('.review-status').textContent=error.message;button.disabled=false;}
+  });
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('button');if(!button)return;
+    try{
+      if(button.dataset.menuMeal){meal=button.dataset.menuMeal;await loadMenu();}
+      if(button.dataset.openDish)await openDish(button.dataset.openDish);
+      if(button.dataset.loginDish){modal.close();requireLogin(`/dish?id=${button.dataset.loginDish}`);}
+      if(button.dataset.deleteReview){button.disabled=true;await api(`reviews/${button.dataset.deleteReview}/`,'DELETE');modal.close();await loadPage(location.pathname);}
+      if(button.dataset.vote){if(!getUser()){requireLogin('/suggestions');return;}button.disabled=true;await api(`suggestions/${button.dataset.suggestion}/vote/`,'PUT',{value:button.getAttribute('aria-pressed')==='true'?0:Number(button.dataset.vote)});await loadSuggestions();}
+      if(button.dataset.deleteSuggestion){await api(`suggestions/${button.dataset.deleteSuggestion}/`,'DELETE');await loadSuggestions();}
+      if(button.dataset.editSuggestion){const data=await api('suggestions/');const suggestion=data.suggestions.find(s=>s.id===Number(button.dataset.editSuggestion));if(suggestion){editingSuggestion=suggestion.id;$('#suggestion').value=suggestion.content;$('#suggestion-form button').textContent='Update suggestion';$('#suggestion').focus();}}
+    }catch(error){button.disabled=false;report(error.message);}
+  });
+  async function loadPage(path){
+    if(path==='/')metadata().catch(error=>report(error.message));
+    if(path==='/menus')await loadMenu();
+    if(path==='/dishes')await searchDishes();
+    if(path==='/dish'){
+      const id=new URLSearchParams(location.search).get('id');
+      if(id&&/^\d+$/.test(id))await openDish(id,'#dish-page-content');
+      else $('#dish-page-content').innerHTML=empty('Choose a dish from a menu or search.');
+    }
+    if(path==='/reviews')await loadReviews();
+    if(path==='/suggestions')await loadSuggestions();
+    if(path==='/recommendations')await loadRecommendations();
+  }
+  function reset(){detailVersion++;pageVersion++;modal.close();editingSuggestion=null;$('#suggestion-form').reset();$('#suggestion-form button').textContent='Submit suggestion';}
+  return {loadPage,reset};
+}

@@ -6,10 +6,54 @@ from django.middleware.csrf import get_token
 from django.views.decorators.csrf import csrf_protect
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from django.db import IntegrityError, transaction
-from .serializers import SignInSerializer, UserSerializer, SignUpSerializer
+from .serializers import SignInSerializer, UserSerializer, SignUpSerializer, SurveySerializer
+from .models import Survey
+from django.utils import timezone
+
+
+@csrf_protect
+@api_view(["GET", "POST", "PUT"])
+@permission_classes([IsAuthenticated])
+def survey(request):
+    """Read or save only the signed-in student's survey."""
+    if request.method == "GET":
+        saved = Survey.objects.filter(student=request.user).first()
+        return Response({"survey": SurveySerializer(saved).data if saved else None})
+
+    serializer = SurveySerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    values = {
+        "dietary_restrictions": [],
+        "favorite_cuisines": [],
+        "allergies": [],
+        "disliked_ingredients": [],
+        "spice_preference": "any",
+        "meal_priorities": [],
+        "other_preferences": "",
+        **serializer.validated_data,
+        "date_taken": timezone.localdate(),
+    }
+    with transaction.atomic():
+        if request.method == "POST":
+            saved, created = Survey.objects.get_or_create(
+                student=request.user, defaults=values
+            )
+            if not created:
+                return Response(
+                    {"detail": "You already have a survey. Use PUT to update it."},
+                    status=status.HTTP_409_CONFLICT,
+                )
+        else:
+            saved, created = Survey.objects.update_or_create(
+                student=request.user, defaults=values
+            )
+    return Response(
+        {"survey": SurveySerializer(saved).data},
+        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+    )
 
 @csrf_protect
 @api_view(["POST"])

@@ -67,7 +67,7 @@ class Menu(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.dining_hall.name} - {self.date} - {self.meal_period}"
+        return f"{self.dining_hall.name} - {self.date} - {self.meal}"
 
 class MenuItem(models.Model):
     menu = models.ForeignKey(Menu, on_delete=models.CASCADE, related_name="items")

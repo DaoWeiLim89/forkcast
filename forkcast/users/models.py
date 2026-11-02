@@ -1,6 +1,14 @@
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.utils import timezone
+
+
+def validate_string_list(value):
+    if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+        raise ValidationError("Enter a list of strings.")
 
 
 class UserManager(BaseUserManager):
@@ -50,3 +58,31 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+
+class Survey(models.Model):
+    """One optional dining preference survey per student."""
+
+    student = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="survey",
+    )
+    date_taken = models.DateField(default=timezone.localdate)
+    dietary_restrictions = models.JSONField(
+        default=list, blank=True, validators=[validate_string_list]
+    )
+    favorite_cuisines = models.JSONField(
+        default=list, blank=True, validators=[validate_string_list]
+    )
+    allergies = models.JSONField(default=list, blank=True, validators=[validate_string_list])
+    disliked_ingredients = models.JSONField(default=list, blank=True, validators=[validate_string_list])
+    spice_preference = models.CharField(
+        max_length=10, default="any",
+        choices=[("any", "No preference"), ("none", "Not spicy"), ("mild", "Mild"), ("medium", "Medium"), ("hot", "Hot")],
+    )
+    meal_priorities = models.JSONField(default=list, blank=True, validators=[validate_string_list])
+    other_preferences = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"Survey for {self.student.email}"

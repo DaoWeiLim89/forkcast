@@ -1,0 +1,86 @@
+from collections import OrderedDict
+from datetime import date
+from django.db.models import Avg, Count, Min, Max, Prefetch
+from django.shortcuts import get_object_or_404
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
+from .models import Dish, DiningHall, Menu
+
+
+def dish_summary(dish):
+    return {'id': dish.pk, 'food_id': dish.food_id, 'food_version_id': dish.food_version_id, 'name': dish.name, 'labels': dish.diet_and_allergen_labels,
+            'calories': dish.calories, 'average_rating': getattr(dish, 'average_rating', None),
+            'rating_count': getattr(dish, 'rating_count', 0)}
+
+
+def annotated_dishes():
+    return Dish.objects.annotate(average_rating=Avg('reviews__score'), rating_count=Count('reviews__score'))
+
+
+def parsed_date(value):
+    try:
+        return date.fromisoformat(value)
+    except (ValueError, TypeError):
+        raise ValidationError({'date': 'Use a date in YYYY-MM-DD format.'})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def metadata(request):
+    dates = Menu.objects.aggregate(first_date=Min('date'), last_date=Max('date'))
+    return Response({**dates, 'halls': list(DiningHall.objects.values('id', 'hall_id', 'name')),
+                     'meals': list(Menu.objects.order_by('meal').values_list('meal', flat=True).distinct())})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def menus(request):
+    qs = Menu.objects.select_related('dining_hall')
+    if request.query_params.get('date'):
+        qs = qs.filter(date=parsed_date(request.query_params['date']))
+    else:
+        qs = qs.filter(date=Menu.objects.aggregate(latest=Max('date'))['latest'])
+    if request.query_params.get('hall'):
+        qs = qs.filter(dining_hall__hall_id=request.query_params['hall'])
+    if request.query_params.get('meal'):
+        qs = qs.filter(meal__iexact=request.query_params['meal'])
+    result = []
+    for menu in qs.prefetch_related(Prefetch('items__dish', queryset=annotated_dishes())).order_by('dining_hall__name', 'meal'):
+        stations = OrderedDict()
+        for item in menu.items.all():
+            stations.setdefault((item.station_id, item.station or 'Other'), []).append({**dish_summary(item.dish), 'menu_item_id': item.menu_item_id})
+        result.append({'id': menu.pk, 'hall': menu.dining_hall.name, 'date': menu.date,
+                       'meal': menu.meal, 'stations': [{'station_id': station_id, 'name': name, 'dishes': dishes} for (station_id, name), dishes in stations.items()]})
+    return Response({'menus': result})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def dishes(request):
+    qs = annotated_dishes().order_by('name', 'pk')
+    query = request.query_params.get('q', '').strip()
+    if query:
+        qs = qs.filter(name__icontains=query)
+    try:
+        offset = max(0, int(request.query_params.get('offset', 0)))
+    except ValueError:
+        raise ValidationError({'offset': 'Use a whole number.'})
+    return Response({'count': qs.count(), 'results': [dish_summary(d) for d in qs[offset:offset+30]]})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def dish_detail(request, pk):
+    dish = get_object_or_404(annotated_dishes(), pk=pk)
+    result = {**dish_summary(dish), 'description': dish.description, 'ingredients': dish.ingredients,
+              'serving_size_amount': dish.serving_size_amount, 'serving_size_unit': dish.serving_size_unit,
+              'nutrition': {field.name: getattr(dish, field.name) for field in Dish._meta.fields
+                            if field.name.startswith(('g_', 'mg_', 'mcg_', 'iu_', 're_'))},
+              'my_review': None}
+    if request.user.is_authenticated:
+        from feedback.api import review_data
+        review = dish.reviews.filter(student=request.user).first()
+        result['my_review'] = review_data(review, request.user) if review else None
+    return Response(result)

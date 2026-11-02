@@ -1,10 +1,18 @@
-async function getCsrfToken() {
-    const response = await fetch("/api/auth/csrf/", {
+export async function authFetch(url, options) {
+    try {
+      return await fetch(url, options);
+    } catch {
+      throw new Error("Cannot reach the app server. Make sure it is running, then try again.");
+    }
+  }
+
+export async function getCsrfToken() {
+    const response = await authFetch("/api/auth/csrf/", {
       credentials: "include",
     });
   
     if (!response.ok) {
-      throw new Error("Could not get CSRF token.");
+      throw new Error("Cannot start a secure session. Make sure the app server is running, then refresh and try again.");
     }
   
     const data = await response.json();
@@ -14,7 +22,7 @@ async function getCsrfToken() {
   async function postAuth(endpoint, body) {
     const csrfToken = await getCsrfToken();
   
-    const response = await fetch(`/api/auth/${endpoint}/`, {
+    const response = await authFetch(`/api/auth/${endpoint}/`, {
       method: "POST",
       credentials: "include",
       headers: {
@@ -61,7 +69,7 @@ async function getCsrfToken() {
   }
   
   export async function getCurrentUser() {
-    const response = await fetch("/api/auth/me/", {
+    const response = await authFetch("/api/auth/me/", {
       credentials: "include",
     });
   
