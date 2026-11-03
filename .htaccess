@@ -1,19 +1,23 @@
-# Forkcast deployment at https://db8.cse.nd.edu/cse30246/forkcast/
+# Forkcast app deployment at https://db8.cse.nd.edu/cse30246/forkcast/app/
+#
+# The landing page stays at /cse30246/forkcast/ and is served by Apache as a
+# normal static file. Only /app/ is rewritten below.
 #
 # Requires mod_rewrite plus mod_proxy (for the [P] flag on the API rule).
 # The frontend build (frontend/dist) must exist before Apache serves traffic.
 
 RewriteEngine On
 
-# 1. Django API. Strip the deployment prefix so Django still sees /api/...
-RewriteRule ^api/(.*)$ http://127.0.0.1:8345/api/$1 [P,L]
+# 1. Django API for the app. Strip /app so Django still sees /api/...
+RewriteRule ^app/api/(.*)$ http://127.0.0.1:8345/api/$1 [P,L]
 
 # 2. Built frontend assets referenced by dist/index.html.
-RewriteRule ^assets/(.*)$ frontend/dist/assets/$1 [L]
+RewriteRule ^app/assets/(.*)$ frontend/dist/assets/$1 [L]
 
-# 3. Real files (project.html, devplan.html, erdiagram.svg, ...) are served as-is.
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [L]
+# 3. The app entry point.
+RewriteRule ^app/?$ frontend/dist/index.html [L]
 
-# 4. Everything else is a client-side route: serve the app shell.
-RewriteRule ^ frontend/dist/index.html [L]
+# 4. Client-side routes inside the app: serve the app shell.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^app/.*$ frontend/dist/index.html [L]
