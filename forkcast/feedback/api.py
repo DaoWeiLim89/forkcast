@@ -1,24 +1,30 @@
+from decimal import Decimal
+
 from django.db import transaction
-from django.db.models import Sum
+from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied
 from dining.models import Dish
-from .models import Review, DishSuggestion, SuggestionVote
+from .models import Review, DishSuggestion, DishComparedToAverage, SuggestionVote
 
 
 class ReviewInput(serializers.Serializer):
     dish = serializers.PrimaryKeyRelatedField(queryset=Dish.objects.all())
-    score = serializers.IntegerField(min_value=1, max_value=5, allow_null=True, required=False, default=None)
-    content = serializers.CharField(max_length=4000, allow_blank=True, required=False, default='')
+    score = serializers.DecimalField(max_digits=2, decimal_places=1, min_value=Decimal('0.5'), max_value=Decimal('5'))
+    comment = serializers.CharField(max_length=4000, allow_blank=True, required=False, default='')
     media_url = serializers.URLField(max_length=2000, allow_blank=True, required=False, default='')
 
+    def validate_score(self, score):
+        if (score * 10) % 5:
+            raise serializers.ValidationError('Use half-star steps: 0.5, 1.0, … 5.0.')
+        return score
+
     def validate(self, values):
-        if values.get('score') is None and not values.get('content'):
-            raise serializers.ValidationError('Add a rating or a comment.')
         if values.get('media_url') and not values['media_url'].startswith(('https://', 'http://')):
             raise serializers.ValidationError('Use an HTTP or HTTPS attachment URL.')
         return values
@@ -30,7 +36,7 @@ class SuggestionInput(serializers.Serializer):
 
 def review_data(review, user):
     return {'id': review.pk, 'dish': review.dish_id, 'dish_name': review.dish.name,
-            'author': review.student.username, 'score': review.score, 'content': review.content,
+            'author': review.student.username, 'score': review.score, 'comment': review.comment,
             'media_url': review.media_url, 'created_at': review.created_at,
             'is_owner': user.is_authenticated and review.student_id == user.pk}
 
@@ -60,6 +66,34 @@ def delete_review(request, pk):
     review = get_object_or_404(Review, pk=pk, student=request.user)
     review.delete()
     return Response(status=204)
+
+
+def trend_data(dish, user):
+    today = timezone.localdate()
+    votes = dish.trend_votes.filter(vote_date=today)
+    counts = votes.aggregate(
+        better=Count('pk', filter=Q(value=1)),
+        average=Count('pk', filter=Q(value=0)),
+        worse=Count('pk', filter=Q(value=-1)),
+    )
+    my_vote = votes.filter(student=user).values_list('value', flat=True).first() if user.is_authenticated else None
+    return {'date': today, 'better': counts['better'], 'average': counts['average'],
+            'worse': counts['worse'], 'my_vote': my_vote}
+
+
+@api_view(['POST', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def trend_vote(request, pk):
+    dish = get_object_or_404(Dish, pk=pk)
+    today = timezone.localdate()
+    if request.method == 'DELETE':
+        DishComparedToAverage.objects.filter(student=request.user, dish=dish, vote_date=today).delete()
+        return Response(trend_data(dish, request.user))
+    field = serializers.ChoiceField(choices=[-1, 0, 1])
+    value = int(field.run_validation(request.data.get('value')))
+    DishComparedToAverage.objects.update_or_create(
+        student=request.user, dish=dish, vote_date=today, defaults={'value': value})
+    return Response(trend_data(dish, request.user))
 
 
 def suggestion_data(suggestion, user):

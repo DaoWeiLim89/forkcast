@@ -1,6 +1,12 @@
 import { getCurrentUser, signIn, signUp, signOut } from "./features/auth/api.js";
 import { getSurvey, saveSurvey } from "./api/survey.js";
 import { createDining } from "./dining.js";
+import { href, route } from "./base.js";
+
+// Keep the root-absolute links in index.html inside the deployment subpath.
+for (const link of document.querySelectorAll('a[href^="/"]')) {
+  link.setAttribute("href", href(link.getAttribute("href")));
+}
 
 const pages = [...document.querySelectorAll("[data-page]")];
 const dialog = document.querySelector("#login-dialog");
@@ -18,7 +24,7 @@ const surveyDialog = document.querySelector("#survey-dialog");
 const remindedUsers = new Set();
 
 function updateSurveyReminder() {
-  const path = location.pathname.replace(/\/$/, "") || "/";
+  const path = route();
   if (!user) {
     surveyDialog.close();
     return;
@@ -212,7 +218,7 @@ function updateAccount() {
   document.querySelector("#sign-out").hidden = !user;
   document.querySelector("#open-preferences").hidden = !user;
   updateSurvey();
-  if (sessionReady) dining.loadPage(location.pathname);
+  if (sessionReady) dining.loadPage(route());
   updateSurveyReminder();
 }
 
@@ -221,38 +227,40 @@ function returnPath() {
   // Only accept routes belonging to this app, including after a full page reload.
   const allowed = pages.map(page => page.dataset.page).filter(path => !["/sign-in", "/sign-up", "/not-found"].includes(path));
   if (!next) return "/";
-  const target = new URL(next, location.origin);
-  return target.origin === location.origin && allowed.includes(target.pathname) ? target.pathname + target.search : "/";
+  const target = new URL(href(next), location.origin);
+  const path = route(target.pathname);
+  return target.origin === location.origin && allowed.includes(path) ? path + target.search : "/";
 }
 
 function navigate(path) {
-  history.pushState({}, "", path);
+  history.pushState({}, "", href(path));
   render();
   document.querySelector("#main").focus();
 }
 
 function requireLogin(next) {
-  document.querySelector("#dialog-sign-in").href = `/sign-in?next=${encodeURIComponent(next)}`;
-  document.querySelector("#dialog-sign-up").href = `/sign-up?next=${encodeURIComponent(next)}`;
+  document.querySelector("#dialog-sign-in").href = href(`/sign-in?next=${encodeURIComponent(next)}`);
+  document.querySelector("#dialog-sign-up").href = href(`/sign-up?next=${encodeURIComponent(next)}`);
   dialog.showModal();
 }
 
 function render() {
-  if (location.pathname.replace(/\/$/, "") === "/survey") {
-    history.replaceState({}, "", "/?survey=1");
+  if (route() === "/survey") {
+    history.replaceState({}, "", href("/?survey=1"));
   }
-  const path = location.pathname.replace(/\/$/, "") || "/";
+  const path = route();
   const active = pages.find(page => page.dataset.page === path) || pages.find(page => page.dataset.page === "/not-found");
   for (const page of pages) page.hidden = page !== active;
   for (const link of document.querySelectorAll("nav a")) {
-    if (new URL(link.href).pathname === path) link.setAttribute("aria-current", "page");
+    if (route(new URL(link.href).pathname) === path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   document.title = `${active.querySelector("h1").textContent} · Forkcast`;
   const next = new URLSearchParams(location.search).get("next");
   for (const link of document.querySelectorAll("#sign-in-form ~ p a, #sign-up-form ~ p a")) {
     const url = new URL(link.href);
-    if (["/sign-in", "/sign-up"].includes(url.pathname)) link.href = `${url.pathname}${next ? `?next=${encodeURIComponent(returnPath())}` : ""}`;
+    const linkPath = route(url.pathname);
+    if (["/sign-in", "/sign-up"].includes(linkPath)) link.href = href(`${linkPath}${next ? `?next=${encodeURIComponent(returnPath())}` : ""}`);
   }
   updateSurvey();
   if (sessionReady) dining.loadPage(path);
@@ -267,7 +275,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   dialog.close();
   message();
-  navigate(url.pathname + url.search);
+  navigate(route(url.pathname) + url.search);
 });
 window.addEventListener("popstate", render);
 document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());

@@ -2,7 +2,7 @@ from datetime import date
 from django.test import TestCase, Client, override_settings
 from dining.models import Dish, DiningHall, Menu, MenuItem
 from users.models import User, Survey
-from .models import Review, DishSuggestion, SuggestionVote
+from .models import Review, DishSuggestion, DishComparedToAverage, SuggestionVote
 
 
 class ConnectedAppTests(TestCase):
@@ -34,18 +34,42 @@ class ConnectedAppTests(TestCase):
         self.assertEqual(self.client.get('/api/dishes/?offset=bad').status_code, 400)
 
     def test_review_create_update_aggregate_and_delete(self):
-        values = {'dish':self.dish.pk, 'score':4, 'content':'Good curry'}
+        values = {'dish':self.dish.pk, 'score':4, 'comment':'Good curry'}
         response = self.client.post('/api/reviews/', values, content_type='application/json')
         self.assertEqual(response.status_code, 201)
         pk = response.json()['id']
-        values.update(score=5, content='Great curry')
+        values.update(score=5, comment='Great curry')
         self.assertEqual(self.client.post('/api/reviews/', values, content_type='application/json').status_code, 200)
         self.assertEqual(Review.objects.count(), 1)
         detail = self.client.get(f'/api/dishes/{self.dish.pk}/').json()
         self.assertEqual(detail['average_rating'], 5)
-        self.assertEqual(detail['my_review']['content'], 'Great curry')
+        self.assertEqual(detail['my_review']['comment'], 'Great curry')
         self.assertEqual(self.client.delete(f'/api/reviews/{pk}/').status_code, 204)
         self.assertEqual(Review.objects.count(), 0)
+
+    def test_review_is_per_dish_and_trend_vote_is_daily(self):
+        url = '/api/reviews/'
+        self.assertEqual(self.client.post(url, {'dish': self.dish.pk, 'score': 4}, content_type='application/json').status_code, 201)
+        self.assertEqual(self.client.post(url, {'dish': self.dish.pk, 'score': 4.5}, content_type='application/json').status_code, 200)
+        self.assertEqual(Review.objects.count(), 1)
+
+        vote_url = f'/api/dishes/{self.dish.pk}/trend-vote/'
+        self.assertEqual(self.client.post(vote_url, {'value': 1}, content_type='application/json').status_code, 200)
+        trend = self.client.get(f'/api/dishes/{self.dish.pk}/').json()['trend']
+        self.assertEqual((trend['better'], trend['average'], trend['worse'], trend['my_vote']), (1, 0, 0, 1))
+        self.assertEqual(self.client.post(vote_url, {'value': 0}, content_type='application/json').status_code, 200)
+        self.assertEqual(DishComparedToAverage.objects.count(), 1)
+        trend = self.client.get(f'/api/dishes/{self.dish.pk}/').json()['trend']
+        self.assertEqual((trend['better'], trend['average'], trend['worse'], trend['my_vote']), (0, 1, 0, 0))
+        self.assertEqual(self.client.post(vote_url, {'value': -1}, content_type='application/json').status_code, 200)
+        trend = self.client.get(f'/api/dishes/{self.dish.pk}/').json()['trend']
+        self.assertEqual((trend['better'], trend['average'], trend['worse'], trend['my_vote']), (0, 0, 1, -1))
+        self.assertEqual(self.client.delete(vote_url).status_code, 200)
+        self.assertEqual(DishComparedToAverage.objects.count(), 0)
+        self.assertEqual(self.client.get(f'/api/dishes/{self.dish.pk}/').json()['trend']['my_vote'], None)
+
+        self.client.logout()
+        self.assertEqual(self.client.post(vote_url, {'value': 1}, content_type='application/json').status_code, 403)
 
     def test_other_users_cannot_delete_review(self):
         review = Review.objects.create(student=self.other, dish=self.dish, score=3)
@@ -53,7 +77,7 @@ class ConnectedAppTests(TestCase):
         self.assertTrue(Review.objects.filter(pk=review.pk).exists())
 
     def test_review_validation_and_guest_access(self):
-        for values in ({'dish':self.dish.pk}, {'dish':self.dish.pk,'score':6}, {'dish':self.dish.pk,'score':4,'media_url':'javascript:alert(1)'}):
+        for values in ({'dish':self.dish.pk}, {'dish':self.dish.pk,'score':6}, {'dish':self.dish.pk,'score':4.2}, {'dish':self.dish.pk,'score':4,'media_url':'javascript:alert(1)'}):
             self.assertEqual(self.client.post('/api/reviews/', values, content_type='application/json').status_code, 400)
         self.client.logout()
         self.assertEqual(self.client.get('/api/reviews/').status_code, 200)

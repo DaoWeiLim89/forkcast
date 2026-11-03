@@ -109,7 +109,10 @@ dialog::backdrop { background: #0006; }
 .vote-controls, .pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .vote-controls button[aria-pressed="true"] { border: 2px solid #555; background: #eee; color: #222; font-weight: bold; }
 .vote-controls button[aria-pressed="true"]:hover { background: #e5e5e5; }
+.trend p { margin: 8px 0; }
+.trend button[aria-pressed="true"] { background: #e4efe5; border: 2px solid var(--green); color: var(--green-dark); font-weight: 700; padding: 7px 13px; }
+.trend button[aria-pressed="true"]:hover:not(:disabled) { background: #d8e8da; }
 .recommended-dish { border: 1px solid #ddd; margin: 12px 0; }
 .recommended-dish > p { padding: 0 18px; }
 .review-status { white-space: pre-line; }
-@media (max-width: 700px) { .dish-columns { grid-template-columns: 1fr; } .dish-row { padding: 12px; } }
+@media (max-width: 700px) { .dish-columns { grid-template-columns: 1fr; } .dish-columns .dish-reviews { order: -1; } .dish-row { padding: 12px; } }

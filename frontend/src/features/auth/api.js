@@ -1,3 +1,5 @@
+import { href } from "../../base.js";
+
 export async function authFetch(url, options) {
     try {
       return await fetch(url, options);
@@ -7,7 +9,7 @@ export async function authFetch(url, options) {
   }
 
 export async function getCsrfToken() {
-    const response = await authFetch("/api/auth/csrf/", {
+    const response = await authFetch(href("/api/auth/csrf/"), {
       credentials: "include",
     });
   
@@ -22,7 +24,7 @@ export async function getCsrfToken() {
   async function postAuth(endpoint, body) {
     const csrfToken = await getCsrfToken();
   
-    const response = await authFetch(`/api/auth/${endpoint}/`, {
+    const response = await authFetch(href(`/api/auth/${endpoint}/`), {
       method: "POST",
       credentials: "include",
       headers: {
@@ -69,7 +71,7 @@ export async function getCsrfToken() {
   }
   
   export async function getCurrentUser() {
-    const response = await authFetch("/api/auth/me/", {
+    const response = await authFetch(href("/api/auth/me/"), {
       credentials: "include",
     });
   

@@ -79,8 +79,9 @@ def dish_detail(request, pk):
               'nutrition': {field.name: getattr(dish, field.name) for field in Dish._meta.fields
                             if field.name.startswith(('g_', 'mg_', 'mcg_', 'iu_', 're_'))},
               'my_review': None}
+    from feedback.api import review_data, trend_data
+    result['trend'] = trend_data(dish, request.user)
     if request.user.is_authenticated:
-        from feedback.api import review_data
         review = dish.reviews.filter(student=request.user).first()
         result['my_review'] = review_data(review, request.user) if review else None
     return Response(result)

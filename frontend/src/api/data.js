@@ -1,11 +1,12 @@
 import { authFetch, getCsrfToken } from '../features/auth/api.js';
+import { href } from '../base.js';
 export async function api(path, method = 'GET', body) {
   const options = {method, credentials:'include'};
   if (method !== 'GET') {
     options.headers = {'Content-Type':'application/json', 'X-CSRFToken':await getCsrfToken()};
     if (body !== undefined) options.body = JSON.stringify(body);
   }
-  const response = await authFetch(`/api/${path}`, options);
+  const response = await authFetch(href(`/api/${path}`), options);
   if (response.status === 204) return null;
   const data = response.headers.get('content-type')?.includes('application/json') ? await response.json() : {};
   if (!response.ok) {

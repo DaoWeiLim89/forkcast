@@ -1,5 +1,6 @@
 import {api} from './api/data.js';
 import {dishAutocomplete} from './autocomplete.js';
+import {href, route} from './base.js';
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const empty = text => `<p class="empty">${escape(text)}</p>`;
@@ -11,6 +12,14 @@ export function createDining({getUser, requireLogin, report}) {
   let menuVersion = 0, searchVersion = 0, detailVersion = 0, pageVersion = 0;
   const modal = $('#dish-dialog');
   $('#close-dish').addEventListener('click', () => { detailVersion++; modal.close(); });
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const box = modal.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      detailVersion++;
+      modal.close();
+    }
+  });
 
   async function metadata() {
     if (meta) return meta;
@@ -71,7 +80,7 @@ export function createDining({getUser, requireLogin, report}) {
   $('#dishes-next').addEventListener('click',()=>{offset+=30;searchDishes();});
 
   function reviewMarkup(review) {
-    return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score == null ? 'Comment' : `${review.score} / 5`}</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.content)}</p>${review.media_url ? `<a href="${escape(review.media_url)}" target="_blank" rel="noopener noreferrer">View attachment</a>` : ''}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
+    return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score} / 5</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.comment)}</p>${review.media_url ? `<a href="${escape(review.media_url)}" target="_blank" rel="noopener noreferrer">View attachment</a>` : ''}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
   }
   async function openDish(id, target = '#dish-dialog-content') {
     const version = ++detailVersion;
@@ -86,7 +95,7 @@ export function createDining({getUser, requireLogin, report}) {
         const [unit,...name] = key.split('_');
         return `<div class="nutrition-row"><span>${escape(name.join(' '))}</span><strong>${escape(value)} ${escape(unit)}</strong></div>`;
       }).join('');
-      container.innerHTML = `<h2>${escape(dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p></div><div><h3>Student reviews</h3><p>${escape(rating(dish))}</p>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score"><option value="">Comment only</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${own?.score === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="content" maxlength="4000" rows="3">${escape(own?.content || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}</div></div><h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}`;
+      container.innerHTML = `<h2>${escape(dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div class="dish-details"><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p></div><div class="dish-reviews"><h3>Student reviews</h3><p>${escape(rating(dish))}</p><div class="trend" data-trend-dish="${id}"><p>How does it compare to usual today?</p><p><button type="button" data-trend-vote="1" aria-pressed="${dish.trend?.my_vote === 1}">👍 Better</button> <button type="button" data-trend-vote="0" aria-pressed="${dish.trend?.my_vote === 0}">😐 About average</button> <button type="button" data-trend-vote="-1" aria-pressed="${dish.trend?.my_vote === -1}">👎 Worse</button></p><p class="muted" data-trend-counts>${dish.trend?.better || 0} better · ${dish.trend?.average || 0} average · ${dish.trend?.worse || 0} worse</p></div>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score">${[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(own?.score) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="comment" maxlength="4000" rows="3">${escape(own?.comment || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}<h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}</div></div>`;
     } catch(error) { if(version === detailVersion) container.innerHTML=empty(error.message); }
   }
 
@@ -116,7 +125,7 @@ export function createDining({getUser, requireLogin, report}) {
 
   async function loadRecommendations(){
     const version=++pageVersion;
-    if(!getUser()){$('#recommendations-list').innerHTML='<p>Sign in to see recommendations based on your saved preferences and ratings.</p><a href="/sign-in?next=%2Frecommendations">Sign in</a>';return;}
+    if(!getUser()){$('#recommendations-list').innerHTML=`<p>Sign in to see recommendations based on your saved preferences and ratings.</p><a href="${href('/sign-in?next=%2Frecommendations')}">Sign in</a>`;return;}
     $('#recommendations-list').innerHTML='<p>Finding dishes…</p>';
     try{const data=await api('recommendations/');if(version!==pageVersion)return;$('#recommendations-list').innerHTML=data.results.map(d=>`<div class="recommended-dish">${dishRow(d)}${d.reason && d.reason !== 'From the latest archived menu' ? `<p class="muted">${escape(d.reason)}</p>` : ''}</div>`).join('')||empty('No dishes match your preferences.');}
     catch(error){if(version===pageVersion)$('#recommendations-list').innerHTML=empty(error.message);}
@@ -127,7 +136,7 @@ export function createDining({getUser, requireLogin, report}) {
     event.preventDefault();if(!getUser()){requireLogin('/reviews');return;}
     const form=event.target, button=form.querySelector('button'), values=new FormData(form);
     button.disabled=true;
-    try{await api('reviews/','POST',{dish:Number(form.dataset.dish),score:values.get('score')?Number(values.get('score')):null,content:values.get('content'),media_url:values.get('media_url')});await openDish(form.dataset.dish,form.closest('#dish-page-content')?'#dish-page-content':'#dish-dialog-content');}
+    try{await api('reviews/','POST',{dish:Number(form.dataset.dish),score:Number(values.get('score')),comment:values.get('comment'),media_url:values.get('media_url')});await openDish(form.dataset.dish,form.closest('#dish-page-content')?'#dish-page-content':'#dish-dialog-content');}
     catch(error){form.querySelector('.review-status').textContent=error.message;button.disabled=false;}
   });
   document.addEventListener('click',async event=>{
@@ -136,7 +145,8 @@ export function createDining({getUser, requireLogin, report}) {
       if(button.dataset.menuMeal){meal=button.dataset.menuMeal;await loadMenu();}
       if(button.dataset.openDish)await openDish(button.dataset.openDish);
       if(button.dataset.loginDish){modal.close();requireLogin(`/dish?id=${button.dataset.loginDish}`);}
-      if(button.dataset.deleteReview){button.disabled=true;await api(`reviews/${button.dataset.deleteReview}/`,'DELETE');modal.close();await loadPage(location.pathname);}
+      if(button.dataset.deleteReview){button.disabled=true;await api(`reviews/${button.dataset.deleteReview}/`,'DELETE');modal.close();await loadPage(route());}
+      if(button.dataset.trendVote){const wrap=button.closest('[data-trend-dish]'),dishId=wrap.dataset.trendDish;if(!getUser()){requireLogin(`/dish?id=${dishId}`);return;}button.disabled=true;try{const pressed=button.getAttribute('aria-pressed')==='true';const trend=await api(`dishes/${dishId}/trend-vote/`,pressed?'DELETE':'POST',pressed?undefined:{value:Number(button.dataset.trendVote)});wrap.querySelectorAll('[data-trend-vote]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trendVote)===trend.my_vote)));wrap.querySelector('[data-trend-counts]').textContent=`${trend.better} better · ${trend.average} average · ${trend.worse} worse`;}finally{button.disabled=false;}return;}
       if(button.dataset.vote){if(!getUser()){requireLogin('/suggestions');return;}button.disabled=true;await api(`suggestions/${button.dataset.suggestion}/vote/`,'PUT',{value:button.getAttribute('aria-pressed')==='true'?0:Number(button.dataset.vote)});await loadSuggestions();}
       if(button.dataset.deleteSuggestion){await api(`suggestions/${button.dataset.deleteSuggestion}/`,'DELETE');await loadSuggestions();}
       if(button.dataset.editSuggestion){const data=await api('suggestions/');const suggestion=data.suggestions.find(s=>s.id===Number(button.dataset.editSuggestion));if(suggestion){editingSuggestion=suggestion.id;$('#suggestion').value=suggestion.content;$('#suggestion-form button').textContent='Update suggestion';$('#suggestion').focus();}}

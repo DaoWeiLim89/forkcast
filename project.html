@@ -605,14 +605,16 @@
     <h3>Advanced Function 2: Comment Sections for Meals and Individual Dishes</h3>
     <p class="lede">
       Comment sections for the overall meal review and for individual dish reviews, with
-      threaded replies, Giphy integration, and media upload.
+      threaded replies, likes, keyword-aware ranking, Giphy integration, and media upload.
     </p>
 
     <p>
       <strong>What it does.</strong> Every dish and every meal period has a comment section.
-      Students can reply to each other in nested threads, and comments can carry an uploaded
-      photo of what they were actually served or a GIF from Giphy, which makes it easy for
-      students to creatively express their opinions.
+      Students can reply to each other in nested threads, like comments they find useful,
+      and sort the discussion by relevance, rating, or recency instead of being stuck with
+      whatever happened to be posted last. Comments can carry an uploaded photo of what they
+      were actually served or a GIF from Giphy, which makes it easy for students to
+      creatively express their opinions.
     </p>
 
     <h4>How it works</h4>
@@ -622,6 +624,31 @@
         parent reference, and are attachable to either a dish or a meal period. Threads need
         to be fetched, nested, and paginated without loading an entire discussion tree on
         every page view.
+      </li>
+      <li>
+        <strong>Comment likes.</strong> Any signed-in user can like a comment, recorded as a
+        row in a likes table with a uniqueness constraint on (user, comment), so a user can
+        like a comment once and can take that like back. The likes table is the source of
+        truth, and the like count that powers the rating-based sort is a denormalized total
+        over those rows, so it can always be rebuilt from the votes rather than becoming a
+        number that nobody can audit.
+      </li>
+      <li>
+        <strong>Comment ranking and sorting.</strong> The comment section offers at least
+        three sorts. <em>Most recent</em> orders on creation time. <em>Top rated</em> orders
+        on like count, with a recency tiebreak so a single early popular comment does not sit
+        at the top of a thread forever. <em>Most relevant</em> is a blended score: like
+        count, recency, and keyword overlap between the comment and what it is attached to
+        (the dish's name and attributes, the meal period, or a search term the user typed).
+        Keyword overlap is computed from extracted keywords rather than raw substring
+        matching, so a comment mentioning "chicken" scores against "Chicken Tikka Masala"
+        while common words do not match everything.
+      </li>
+      <li>
+        <strong>Keyword extraction.</strong> Each comment is tokenized, stripped of
+        stopwords, and stemmed so that "spicier" and "spicy" match the same term, then
+        weighted by term frequency so that repeating a word does not automatically push a
+        comment up the relevance order.
       </li>
       <li>
         <strong>Media upload pipeline.</strong> Users upload images which we validate
@@ -636,21 +663,44 @@
     </ul>
 
     <h4>Why it is technically challenging</h4>
-    <p>
-      Each of the three pieces above is a distinct engineering problem: recursive queries,
-      binary file handling, and external API integration. A comment system that merely
-      appends rows is a day's work; one that handles threaded rendering efficiently and
-      media at scale, with a third-party dependency, is several.
-    </p>
+    <ul>
+      <li>
+        <strong>Five distinct engineering problems.</strong> Recursive queries, comment
+        voting, relevance ranking, binary file handling, and external API integration do not
+        share much machinery. A comment system that merely appends rows is a day's work; one
+        that threads, ranks, and renders media efficiently is several.
+      </li>
+      <li>
+        <strong>Ranking without a clear right answer.</strong> "Most relevant" has no ground
+        truth. We have to choose the weights, justify them, and then check that the ordering
+        it produces is actually sensible on real discussions rather than only on synthetic
+        test rows.
+      </li>
+      <li>
+        <strong>Sorting at query time.</strong> Every sort has to paginate consistently.
+        Ordering a long thread by a blended score cannot be done with a plain index, so we
+        need to decide what to precompute, what to cache, and how to keep the displayed like
+        count current without recounting rows on every page load.
+      </li>
+      <li>
+        <strong>Keeping likes honest.</strong> Enforcing one like per user per comment,
+        handling unlikes, and updating any cached totals atomically so that two simultaneous
+        likes on the same comment do not corrupt the count.
+      </li>
+    </ul>
 
     <h4>Why it is worth having</h4>
     <p>
       Star ratings compress an opinion into a number and throw away everything interesting.
       Comments carry the specifics a student actually needs: that the pasta was cold, that
       the line was twenty minutes, that the vegan option was surprisingly good. That
-      specificity is exactly what makes the feedback useful to dining staff. Media makes
-      participation low-effort and genuinely fun: a photo of a plate says more than a
-      paragraph, and it lowers the barrier enough that people actually contribute.
+      specificity is exactly what makes the feedback useful to dining staff. Likes turn a
+      long thread into something readable: students collectively mark the comments that are
+      actually informative, and the sorts let a reader choose between "what is good",
+      "what is current", and "what is on topic" instead of scrolling chronologically through
+      dozens of one-liners. Media makes participation low-effort and genuinely fun: a photo
+      of a plate says more than a paragraph, and it lowers the barrier enough that people
+      actually contribute.
     </p>
   </div>
 

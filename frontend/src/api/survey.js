@@ -1,4 +1,5 @@
 import { authFetch, getCsrfToken } from "../features/auth/api.js";
+import { href } from "../base.js";
 
 async function request(method, answers) {
   const options = { method, credentials: "include" };
@@ -9,7 +10,7 @@ async function request(method, answers) {
     };
     options.body = JSON.stringify(answers);
   }
-  const response = await authFetch("/api/survey/", options);
+  const response = await authFetch(href("/api/survey/"), options);
   const data = response.headers.get("content-type")?.includes("application/json")
     ? await response.json() : {};
   if (!response.ok) {

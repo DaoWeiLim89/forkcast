@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/menus/", dining_api.menus),
     path("api/dishes/", dining_api.dishes),
     path("api/dishes/<int:pk>/", dining_api.dish_detail),
+    path("api/dishes/<int:pk>/trend-vote/", feedback_api.trend_vote),
     path("api/reviews/", feedback_api.reviews),
     path("api/reviews/<int:pk>/", feedback_api.delete_review),
     path("api/suggestions/", feedback_api.suggestions),
