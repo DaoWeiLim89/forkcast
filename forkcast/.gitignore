@@ -11,8 +11,7 @@ venv/
 .env
 
 # Django
-db.sqlite3
-db.sqlite3-journal
+# removed the dbsqlite for now
 /staticfiles/
 /media/
 *.log
