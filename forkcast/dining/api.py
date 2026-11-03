@@ -7,11 +7,14 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 from .models import Dish, DiningHall, Menu
+from .catalog import distinct_listings
+from .menu_dates import campus_today, default_menu_date, published_menus
 
 
 def dish_summary(dish):
     return {'id': dish.pk, 'food_id': dish.food_id, 'food_version_id': dish.food_version_id, 'name': dish.name, 'labels': dish.diet_and_allergen_labels,
             'calories': dish.calories, 'average_rating': getattr(dish, 'average_rating', None),
+            'serving_size_amount': dish.serving_size_amount, 'serving_size_unit': dish.serving_size_unit,
             'rating_count': getattr(dish, 'rating_count', 0)}
 
 
@@ -29,8 +32,9 @@ def parsed_date(value):
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def metadata(request):
-    dates = Menu.objects.aggregate(first_date=Min('date'), last_date=Max('date'))
-    return Response({**dates, 'halls': list(DiningHall.objects.values('id', 'hall_id', 'name')),
+    dates = published_menus().aggregate(first_date=Min('date'), last_date=Max('date'))
+    return Response({**dates, 'today': campus_today(), 'default_date': default_menu_date(),
+                     'halls': list(DiningHall.objects.values('id', 'hall_id', 'name')),
                      'meals': list(Menu.objects.order_by('meal').values_list('meal', flat=True).distinct())})
 
 
@@ -41,7 +45,7 @@ def menus(request):
     if request.query_params.get('date'):
         qs = qs.filter(date=parsed_date(request.query_params['date']))
     else:
-        qs = qs.filter(date=Menu.objects.aggregate(latest=Max('date'))['latest'])
+        qs = qs.filter(date=default_menu_date())
     if request.query_params.get('hall'):
         qs = qs.filter(dining_hall__hall_id=request.query_params['hall'])
     if request.query_params.get('meal'):
@@ -67,7 +71,10 @@ def dishes(request):
         offset = max(0, int(request.query_params.get('offset', 0)))
     except ValueError:
         raise ValidationError({'offset': 'Use a whole number.'})
-    return Response({'count': qs.count(), 'results': [dish_summary(d) for d in qs[offset:offset+30]]})
+    # Deduplicate BEFORE counting/pagination. North/South source IDs and metadata-only
+    # food versions otherwise appear as identical adjacent entries in Browse Dishes.
+    listings = distinct_listings(qs.defer('source_food_json'))
+    return Response({'count': len(listings), 'results': [dish_summary(d) for d in listings[offset:offset+30]]})
 
 
 @api_view(['GET'])

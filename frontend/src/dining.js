@@ -5,10 +5,11 @@ const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const empty = text => `<p class="empty">${escape(text)}</p>`;
 const rating = dish => dish.average_rating == null ? 'No ratings yet' : `${Number(dish.average_rating).toFixed(1)} / 5 · ${dish.rating_count} rating${dish.rating_count === 1 ? '' : 's'}`;
-const dishRow = dish => `<button type="button" class="dish-row" data-open-dish="${dish.id}"><span><strong>${escape(dish.name)}</strong><span class="dish-labels">${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join('')}</span></span><span class="muted">${dish.calories == null ? '' : `${escape(dish.calories)} cal`} <span aria-hidden="true">›</span></span></button>`;
+const dishRow = dish => `<button type="button" class="dish-row" data-open-dish="${dish.id}"><span><strong>${escape(dish.name)}</strong><span class="dish-labels">${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join('')}</span></span><span class="muted">${dish.serving_size_amount == null ? '' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)} · `}${dish.calories == null ? '' : `${escape(dish.calories)} cal`} <span aria-hidden="true">›</span></span></button>`;
 
 export function createDining({getUser, requireLogin, report}) {
   let meta = null, metadataPromise = null, meal = 'Dinner', offset = 0, query = '';
+  let metadataLoadedAt = 0;
   let menuVersion = 0, searchVersion = 0, detailVersion = 0, pageVersion = 0;
   const modal = $('#dish-dialog');
   $('#close-dish').addEventListener('click', () => { detailVersion++; modal.close(); });
@@ -22,17 +23,28 @@ export function createDining({getUser, requireLogin, report}) {
   });
 
   async function metadata() {
-    if (meta) return meta;
+    if (meta && Date.now() - metadataLoadedAt < 5 * 60 * 1000) return meta;
     if (!metadataPromise) metadataPromise = api('dining/metadata/').then(data => {
       meta = data;
+      metadataLoadedAt = Date.now();
+      const selectedHall = $('#hall').value;
       $('#hall').replaceChildren(...data.halls.map(hall => new Option(hall.name, hall.hall_id)));
+      if (data.halls.some(hall => hall.hall_id === selectedHall)) $('#hall').value = selectedHall;
       $('#hall').disabled = false;
       const supported = ['Breakfast','Lunch','Dinner','Brunch'].filter(name => data.meals.includes(name));
       const extra = data.meals.filter(name => !supported.includes(name));
       $('#meal-tabs').innerHTML = [...supported, ...extra].map(name => `<button type="button" data-menu-meal="${escape(name)}" aria-pressed="${name === meal}">${escape(name)}</button>`).join('');
-      $('#menu-date').value = data.last_date || '';
+      $('#menu-date').min = data.first_date || '';
+      $('#menu-date').max = data.last_date || '';
+      const selectedDate = $('#menu-date').value;
+      if (!selectedDate || !data.first_date || selectedDate < data.first_date || selectedDate > data.last_date) {
+        $('#menu-date').value = data.default_date || data.last_date || '';
+      }
+      $('#menu-availability').textContent = data.first_date
+        ? `Available menus: ${data.first_date} through ${data.last_date}. Future menus may change.`
+        : 'Menus have not been published yet.';
       return data;
-    }).catch(error => { metadataPromise = null; throw error; });
+    }).finally(() => { metadataPromise = null; });
     return metadataPromise;
   }
 
@@ -43,6 +55,8 @@ export function createDining({getUser, requireLogin, report}) {
       await metadata();
       if (!$('#menu-date').value) { $('#menu-content').innerHTML = empty('No menus available.'); return; }
       const selectedDate = $('#menu-date').value;
+      $('#previous-date').disabled = Boolean(meta.first_date && selectedDate <= meta.first_date);
+      $('#next-date').disabled = Boolean(meta.last_date && selectedDate >= meta.last_date);
       $('#menu-date-label').textContent = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(`${selectedDate}T12:00:00Z`));
       document.querySelectorAll('[data-menu-meal]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.menuMeal === meal)));
       const params = new URLSearchParams({date:selectedDate,hall:$('#hall').value,meal});
@@ -57,7 +71,9 @@ export function createDining({getUser, requireLogin, report}) {
     if (!$('#menu-date').value) return;
     const date = new Date(`${$('#menu-date').value}T12:00:00Z`);
     date.setUTCDate(date.getUTCDate()+change);
-    $('#menu-date').value = date.toISOString().slice(0,10); loadMenu();
+    const next = date.toISOString().slice(0,10);
+    if ((meta?.first_date && next < meta.first_date) || (meta?.last_date && next > meta.last_date)) return;
+    $('#menu-date').value = next; loadMenu();
   });
 
   async function searchDishes() {

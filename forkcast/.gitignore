@@ -15,6 +15,7 @@ venv/
 /staticfiles/
 /media/
 *.log
+.menu-refresh.lock
 
 # macOS
 .DS_Store

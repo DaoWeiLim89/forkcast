@@ -1,10 +1,10 @@
 import re
-from django.db.models import Max
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from dining.api import annotated_dishes, dish_summary
-from dining.models import Menu, MenuItem
+from dining.models import MenuItem
+from dining.menu_dates import default_menu_date
 from users.models import Survey
 
 
@@ -12,7 +12,7 @@ from users.models import Survey
 @permission_classes([IsAuthenticated])
 def index(request):
     survey = Survey.objects.filter(student=request.user).first()
-    latest = Menu.objects.aggregate(latest=Max('date'))['latest']
+    latest = default_menu_date()
     dishes = annotated_dishes().filter(pk__in=MenuItem.objects.filter(menu__date=latest).values('dish_id'))
     own = dict(request.user.review_set.values_list('dish_id', 'score'))
     results = []
