@@ -1,5 +1,6 @@
 """Presentation grouping; source dish versions and their feedback stay intact."""
-from .models import Dish
+from .models import Dish, MenuItem
+from .nutrislice import HALLS
 
 
 NUTRIENTS = tuple(field.name for field in Dish._meta.fields
@@ -21,8 +22,39 @@ def display_identity(dish):
     return ('facts', values, labels)
 
 
-def distinct_listings(dishes):
-    """Collapse identical displayed food facts, never just matching names.
+def hall_details(hall_id, name):
+    return {'hall_id': hall_id, 'name': name, 'label': name.removesuffix(' Dining Hall')}
+
+
+def halls_for_dishes(dishes):
+    """Get hall context separately, so joining menus cannot multiply rating counts."""
+    ids = list(dict.fromkeys(dish.pk for dish in dishes))
+    found = {pk: {} for pk in ids}
+    for start in range(0, len(ids), 500):
+        rows = MenuItem.objects.filter(dish_id__in=ids[start:start + 500]).values_list(
+            'dish_id', 'menu__dining_hall__hall_id', 'menu__dining_hall__name').distinct()
+        for pk, hall_id, name in rows:
+            found[pk][hall_id] = hall_details(hall_id, name)
+    # Old source versions may no longer have a menu appearance. Their source recipe
+    # prefix still identifies the hall; fetch only these JSON objects, in batches.
+    missing = [pk for pk in ids if not found[pk]]
+    source_halls = {'NDH': '58415', 'SDH': '58414'}
+    for start in range(0, len(missing), 500):
+        for pk, source in Dish.objects.filter(pk__in=missing[start:start + 500]).values_list('pk', 'source_food_json'):
+            prefix = str((source or {}).get('synced_id', '')).partition('.')[0]
+            hall_id = source_halls.get(prefix)
+            if hall_id:
+                found[pk][hall_id] = hall_details(hall_id, HALLS[hall_id])
+    return {pk: sorted(halls.values(), key=lambda hall: hall['name']) for pk, halls in found.items()}
+
+
+def display_name(dish, halls):
+    label = ' / '.join(hall['label'] for hall in halls)
+    return f'{label} · {dish.name}' if label else dish.name
+
+
+def distinct_listings(dishes, halls):
+    """Collapse metadata-only versions of the same source food within its hall.
 
     The first source ID remains the detail/review target. No reviews, source records,
     nutrition history, or menu relationships are reassigned or deleted here.
@@ -30,7 +62,7 @@ def distinct_listings(dishes):
     seen = set()
     result = []
     for dish in dishes:
-        key = display_identity(dish)
+        key = (dish.food_id, tuple(hall['hall_id'] for hall in halls.get(dish.pk, [])), display_identity(dish))
         if key not in seen:
             seen.add(key)
             result.append(dish)

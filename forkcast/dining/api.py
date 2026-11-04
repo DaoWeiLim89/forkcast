@@ -7,12 +7,14 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 from .models import Dish, DiningHall, Menu
-from .catalog import distinct_listings
+from .catalog import distinct_listings, display_name, halls_for_dishes, hall_details, text
 from .menu_dates import campus_today, default_menu_date, published_menus
 
 
-def dish_summary(dish):
+def dish_summary(dish, halls=None):
+    halls = halls or []
     return {'id': dish.pk, 'food_id': dish.food_id, 'food_version_id': dish.food_version_id, 'name': dish.name, 'labels': dish.diet_and_allergen_labels,
+            'display_name': display_name(dish, halls), 'halls': halls,
             'calories': dish.calories, 'average_rating': getattr(dish, 'average_rating', None),
             'serving_size_amount': dish.serving_size_amount, 'serving_size_unit': dish.serving_size_unit,
             'rating_count': getattr(dish, 'rating_count', 0)}
@@ -54,7 +56,8 @@ def menus(request):
     for menu in qs.prefetch_related(Prefetch('items__dish', queryset=annotated_dishes())).order_by('dining_hall__name', 'meal'):
         stations = OrderedDict()
         for item in menu.items.all():
-            stations.setdefault((item.station_id, item.station or 'Other'), []).append({**dish_summary(item.dish), 'menu_item_id': item.menu_item_id})
+            halls = [hall_details(menu.dining_hall.hall_id, menu.dining_hall.name)]
+            stations.setdefault((item.station_id, item.station or 'Other'), []).append({**dish_summary(item.dish, halls), 'menu_item_id': item.menu_item_id})
         result.append({'id': menu.pk, 'hall': menu.dining_hall.name, 'date': menu.date,
                        'meal': menu.meal, 'stations': [{'station_id': station_id, 'name': name, 'dishes': dishes} for (station_id, name), dishes in stations.items()]})
     return Response({'menus': result})
@@ -64,24 +67,28 @@ def menus(request):
 @permission_classes([AllowAny])
 def dishes(request):
     qs = annotated_dishes().order_by('name', 'pk')
-    query = request.query_params.get('q', '').strip()
-    if query:
-        qs = qs.filter(name__icontains=query)
+    query = text(request.query_params.get('q', '').replace('·', ' '))
     try:
         offset = max(0, int(request.query_params.get('offset', 0)))
     except ValueError:
         raise ValidationError({'offset': 'Use a whole number.'})
-    # Deduplicate BEFORE counting/pagination. North/South source IDs and metadata-only
-    # food versions otherwise appear as identical adjacent entries in Browse Dishes.
-    listings = distinct_listings(qs.defer('source_food_json'))
-    return Response({'count': len(listings), 'results': [dish_summary(d) for d in listings[offset:offset+30]]})
+    candidates = list(qs.defer('source_food_json'))
+    halls = halls_for_dishes(candidates)
+    if query:
+        candidates = [dish for dish in candidates if all(word in text(
+            display_name(dish, halls[dish.pk]) + ' ' + ' '.join(hall['name'] for hall in halls[dish.pk]))
+            for word in query.split())]
+    # Keep hall-specific source foods separate; only collapse their equivalent
+    # metadata revisions, before counting/pagination.
+    listings = distinct_listings(candidates, halls)
+    return Response({'count': len(listings), 'results': [dish_summary(d, halls[d.pk]) for d in listings[offset:offset+30]]})
 
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def dish_detail(request, pk):
     dish = get_object_or_404(annotated_dishes(), pk=pk)
-    result = {**dish_summary(dish), 'description': dish.description, 'ingredients': dish.ingredients,
+    result = {**dish_summary(dish, halls_for_dishes([dish])[dish.pk]), 'description': dish.description, 'ingredients': dish.ingredients,
               'serving_size_amount': dish.serving_size_amount, 'serving_size_unit': dish.serving_size_unit,
               'nutrition': {field.name: getattr(dish, field.name) for field in Dish._meta.fields
                             if field.name.startswith(('g_', 'mg_', 'mcg_', 'iu_', 're_'))},

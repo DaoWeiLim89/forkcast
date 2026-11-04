@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from dining.api import annotated_dishes, dish_summary
 from dining.models import MenuItem
 from dining.menu_dates import default_menu_date
+from dining.catalog import halls_for_dishes
 from users.models import Survey
 
 
@@ -13,7 +14,8 @@ from users.models import Survey
 def index(request):
     survey = Survey.objects.filter(student=request.user).first()
     latest = default_menu_date()
-    dishes = annotated_dishes().filter(pk__in=MenuItem.objects.filter(menu__date=latest).values('dish_id'))
+    dishes = list(annotated_dishes().filter(pk__in=MenuItem.objects.filter(menu__date=latest).values('dish_id')).defer('source_food_json'))
+    halls = halls_for_dishes(dishes)
     own = dict(request.user.review_set.values_list('dish_id', 'score'))
     results = []
     cuisine_words = {'Indian': ['curry', 'masala', 'dal', 'tikka'], 'Italian': ['pasta', 'pizza', 'marinara', 'risotto'],
@@ -38,7 +40,7 @@ def index(request):
         matches = [c for c in (survey.favorite_cuisines if survey else []) if any(word in text for word in cuisine_words.get(c, []))]
         score = (own.get(dish.pk) or 0) + (dish.average_rating or 0) + len(matches) * 2
         reason = 'Matches your interest in ' + ', '.join(matches) if matches else ('You rated this dish highly' if (own.get(dish.pk) or 0) >= 4 else '')
-        results.append((score, {**dish_summary(dish), 'reason': reason}))
+        results.append((score, {**dish_summary(dish, halls[dish.pk]), 'reason': reason}))
     results.sort(key=lambda item: (-item[0], item[1]['name']))
     return Response({'date': latest, 'results': [item[1] for item in results[:20]],
                      'note': 'Suggestions use saved preferences, ratings, and available labels. Check each dish’s ingredients and allergens; labels are not a guarantee of allergy safety.'})

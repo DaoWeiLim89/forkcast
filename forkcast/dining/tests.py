@@ -11,7 +11,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from dining.management.commands.refresh_menus import apply_snapshots
-from dining.models import Dish, Menu, MenuItem
+from dining.models import Dish, DiningHall, Menu, MenuItem
 from dining.nutrislice import collect_menus, food_values
 from feedback.models import Review
 from users.models import User
@@ -41,16 +41,57 @@ def collect(response, end=TODAY):
 
 
 class BrowseDishesTests(TestCase):
-    def test_matching_hall_records_and_metadata_versions_are_one_listing(self):
+    def test_halls_stay_separate_while_matching_revisions_within_a_hall_collapse(self):
+        north = DiningHall.objects.create(hall_id='58415', name='North Dining Hall')
+        south = DiningHall.objects.create(hall_id='58414', name='South Dining Hall')
+        menus = {hall.pk: Menu.objects.create(dining_hall=hall, date=TODAY, meal_id='28583', meal='Lunch')
+                 for hall in (north, south)}
         for version, source in [('north', '2265923'), ('south', '2326880'), ('metadata-revision', '2265923')]:
-            Dish.objects.create(food_version_id=version, food_id=source, name='1% Chocolate Milk',
+            dish = Dish.objects.create(food_version_id=version, food_id=source, name='1% Chocolate Milk',
                                 ingredients='Milk, cocoa', calories=148, serving_size_amount=1,
                                 serving_size_unit='cups', diet_and_allergen_labels=['Dairy'])
+            hall = south if version == 'south' else north
+            MenuItem.objects.create(menu=menus[hall.pk], dish=dish, menu_item_id=version, station_id='milk')
         response = self.client.get('/api/dishes/?q=chocolate').json()
-        self.assertEqual(response['count'], 1)
-        self.assertEqual(len(response['results']), 1)
-        self.assertEqual(self.client.get('/api/dishes/?q=chocolate&offset=1').json()['results'], [])
+        self.assertEqual(response['count'], 2)
+        self.assertEqual([dish['display_name'] for dish in response['results']],
+                         ['North · 1% Chocolate Milk', 'South · 1% Chocolate Milk'])
+        self.assertNotEqual(response['results'][0]['id'], response['results'][1]['id'])
+        self.assertEqual(len(self.client.get('/api/dishes/?q=chocolate&offset=1').json()['results']), 1)
+        self.assertEqual(self.client.get('/api/dishes/?q=chocolate&offset=2').json()['results'], [])
+        search = self.client.get('/api/dishes/', {'q': 'South · 1% Chocolate Milk'}).json()
+        self.assertEqual(search['count'], 1)
+        self.assertEqual(search['results'][0]['food_id'], '2326880')
         self.assertEqual(Dish.objects.count(), 3)
+
+    def test_distinct_source_foods_are_not_merged_even_with_matching_facts(self):
+        for source in ('recipe-a', 'recipe-b'):
+            Dish.objects.create(food_version_id=source, food_id=source, name='Sandwich', calories=400)
+        self.assertEqual(self.client.get('/api/dishes/').json()['count'], 2)
+
+    def test_detail_reviews_and_ratings_keep_their_hall_identity(self):
+        user = User.objects.create_user(email='hall@example.com', username='hall', password='test-password')
+        for source, hall_id, name, score in [('north', '58415', 'North Dining Hall', 5),
+                                             ('south', '58414', 'South Dining Hall', 2)]:
+            hall = DiningHall.objects.create(hall_id=hall_id, name=name)
+            dish = Dish.objects.create(food_version_id=source, food_id=source, name='Sandwich', calories=400)
+            for day in [TODAY, date(2026, 11, 4)]:
+                menu = Menu.objects.create(dining_hall=hall, date=day, meal_id='28583', meal='Lunch')
+                MenuItem.objects.create(menu=menu, dish=dish, menu_item_id=source, station_id='deli')
+            Review.objects.create(student=user, dish=dish, score=score)
+        rows = self.client.get('/api/dishes/?q=sandwich').json()['results']
+        self.assertEqual([row['rating_count'] for row in rows], [1, 1])
+        self.assertEqual([row['average_rating'] for row in rows], [5, 2])
+        self.assertEqual(self.client.get(f'/api/dishes/{rows[0]["id"]}/').json()['display_name'], 'North · Sandwich')
+        self.assertEqual(self.client.get(f'/api/dishes/{rows[1]["id"]}/').json()['display_name'], 'South · Sandwich')
+        reviews = self.client.get('/api/reviews/').json()['reviews']
+        self.assertEqual({review['dish_name'] for review in reviews}, {'North · Sandwich', 'South · Sandwich'})
+
+    def test_hall_can_be_identified_for_a_source_version_without_menu_items(self):
+        Dish.objects.create(food_version_id='old', food_id='42', name='Milk', calories=148,
+                            source_food_json={'synced_id': 'SDH.0502922'})
+        row = self.client.get('/api/dishes/?q=south+milk').json()['results'][0]
+        self.assertEqual(row['display_name'], 'South · Milk')
 
     def test_real_portions_nutrition_ingredients_and_allergens_remain_distinct(self):
         base = {'food_id': '42', 'name': 'Milk', 'calories': 148,

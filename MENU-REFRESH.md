@@ -18,14 +18,17 @@ source objects differ in IDs, digest, and a sizing flag. This is source duplicat
 location, rather than a repeated import. The archive also preserves food versions, so
 source metadata changes can create additional visually identical entries.
 
-Browse Dishes now groups identical displayed facts **before** counting/pagination.
-Matching names alone are insufficient: ingredient, portion, nutrient, and allergen
-differences remain distinct. Serving sizes are displayed to distinguish portion variants.
-Very incomplete food records with different source IDs remain separate.
+Browse Dishes now keeps North and South separate, with titles such as **North · 1%
+Chocolate Milk** and **South · 1% Chocolate Milk**. Matching ingredients/nutrition do
+not imply the halls prepare or serve food identically. Only equivalent metadata revisions
+of the **same source food within the same hall** are grouped before counting/pagination.
+Different source foods, portions, nutrients, and allergens remain distinct.
 
-This is presentation grouping. The representative keeps its original detail/review ID;
-source records, historical nutrition, hall menus, and reviews are retained. It does not
-merge ratings across hall IDs or rewrite canonical food identities.
+Hall prefixes are display titles, not changes to stored food names or primary keys.
+The source dish/review IDs and separate hall ratings remain intact, including in detail
+pages, review titles, autocomplete, and recommendations. No schema migration is needed.
+Later, a recipe family could provide an expandable North/South choice and shared taste
+signals for recommendations while preserving hall-specific preparation feedback.
 
 ## Refresh behavior
 

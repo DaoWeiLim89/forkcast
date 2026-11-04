@@ -10,6 +10,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied
 from dining.models import Dish
+from dining.catalog import display_name, halls_for_dishes
 from .models import Review, DishSuggestion, DishComparedToAverage, SuggestionVote
 
 
@@ -34,8 +35,9 @@ class SuggestionInput(serializers.Serializer):
     content = serializers.CharField(max_length=2000)
 
 
-def review_data(review, user):
-    return {'id': review.pk, 'dish': review.dish_id, 'dish_name': review.dish.name,
+def review_data(review, user, halls=None):
+    halls = halls if halls is not None else halls_for_dishes([review.dish])
+    return {'id': review.pk, 'dish': review.dish_id, 'dish_name': display_name(review.dish, halls[review.dish_id]),
             'author': review.student.username, 'score': review.score, 'comment': review.comment,
             'media_url': review.media_url, 'created_at': review.created_at,
             'is_owner': user.is_authenticated and review.student_id == user.pk}
@@ -49,7 +51,9 @@ def reviews(request):
         if request.query_params.get('dish'):
             field = serializers.IntegerField(min_value=1)
             qs = qs.filter(dish_id=field.run_validation(request.query_params['dish']))
-        return Response({'reviews': [review_data(r, request.user) for r in qs[:100]]})
+        rows = list(qs[:100])
+        halls = halls_for_dishes([review.dish for review in rows])
+        return Response({'reviews': [review_data(r, request.user, halls) for r in rows]})
     if not request.user.is_authenticated:
         raise PermissionDenied('Sign in to leave a review.')
     serializer = ReviewInput(data=request.data)

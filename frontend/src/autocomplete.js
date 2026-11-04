@@ -38,7 +38,7 @@ export function dishAutocomplete(input, list, onSelect) {
       try {
         const data = await api(`dishes/?${new URLSearchParams({q:query})}`);
         if (requestVersion !== version || input.value.trim() !== query || document.activeElement !== input) return;
-        names = [...new Set(data.results.map(dish => dish.name))]
+        names = [...new Set(data.results.map(dish => dish.display_name || dish.name))]
           .sort((a,b) => Number(b.toLowerCase().startsWith(query.toLowerCase())) - Number(a.toLowerCase().startsWith(query.toLowerCase())) || a.localeCompare(b))
           .slice(0,8);
         list.replaceChildren(...names.map((name,index) => {
