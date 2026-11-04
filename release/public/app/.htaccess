@@ -1,0 +1,6 @@
+# Apache 2.4: preserve assets and only send known app routes to the SPA.
+# Apache must permit AllowOverride FileInfo for this app directory.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(menus|dishes|dish|reviews|suggestions|recommendations|sign-in|sign-up|survey)/?$ index.html [END]

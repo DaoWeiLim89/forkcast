@@ -1,0 +1,20 @@
+# For db8's confirmed AllowOverride All configuration.
+# Install as /var/www/html/cse30246/forkcast/.htaccess, reviewing any existing file first.
+# Coordinate an unused loopback port; keep it identical to forkcast-user.service.
+Options -Indexes -ExecCGI
+DirectoryIndex index.html
+RewriteEngine On
+
+# Public deployment contains only the frontend and project documents. Also deny
+# access to old source directories if the earlier checkout still exists here.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(forkcast|frontend|nutrislice-demo|deploy)(/|$) - [F,L]
+
+# Carry the real request scheme to Gunicorn when mod_headers is available.
+# Do not enable Django SECURE_SSL_REDIRECT until this works on the HTTPS site.
+<IfModule mod_headers.c>
+    RequestHeader set X-Forwarded-Proto "expr=%{REQUEST_SCHEME}"
+</IfModule>
+
+# Fixed destination: only Forkcast's API/admin are forwarded, with their full paths.
+RewriteRule ^((api|admin)/.*)$ http://127.0.0.1:18046/cse30246/forkcast/$1 [P,L]
