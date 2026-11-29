@@ -51,6 +51,10 @@ def reviews(request):
         if request.query_params.get('dish'):
             field = serializers.IntegerField(min_value=1)
             qs = qs.filter(dish_id=field.run_validation(request.query_params['dish']))
+        if request.query_params.get('mine'):
+            if not request.user.is_authenticated:
+                raise PermissionDenied('Sign in to see your ratings.')
+            qs = qs.filter(student=request.user)
         rows = list(qs[:100])
         halls = halls_for_dishes([review.dish for review in rows])
         return Response({'reviews': [review_data(r, request.user, halls) for r in rows]})

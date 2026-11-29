@@ -1,6 +1,7 @@
 import { getCurrentUser, signIn, signUp, signOut } from "./features/auth/api.js";
 import { getSurvey, saveSurvey } from "./api/survey.js";
 import { createDining } from "./dining.js";
+import { createPlates } from "./plates.js";
 import { href, route } from "./base.js";
 
 // Keep the root-absolute links in index.html inside the deployment subpath.
@@ -218,7 +219,7 @@ function updateAccount() {
   document.querySelector("#sign-out").hidden = !user;
   document.querySelector("#open-preferences").hidden = !user;
   updateSurvey();
-  if (sessionReady) dining.loadPage(route());
+  if (sessionReady) { dining.loadPage(route()); plates.loadPage(route()); }
   updateSurveyReminder();
 }
 
@@ -263,7 +264,7 @@ function render() {
     if (["/sign-in", "/sign-up"].includes(linkPath)) link.href = href(`${linkPath}${next ? `?next=${encodeURIComponent(returnPath())}` : ""}`);
   }
   updateSurvey();
-  if (sessionReady) dining.loadPage(path);
+  if (sessionReady) { dining.loadPage(path); plates.loadPage(path); }
   updateSurveyReminder();
 }
 
@@ -305,6 +306,7 @@ for (const type of ["sign-in", "sign-up"]) {
         user = data.user;
         resetSurvey();
         dining.reset();
+        plates.reset();
         form.reset();
         updateAccount();
         const next = returnPath();
@@ -330,6 +332,7 @@ document.querySelector("#sign-out").addEventListener("click", async event => {
     // Clear account-specific drafts before returning to guest browsing.
     resetSurvey();
     dining.reset();
+    plates.reset();
     updateAccount();
     navigate("/");
     message("You are signed out.");
@@ -341,6 +344,7 @@ document.querySelector("#sign-out").addEventListener("click", async event => {
 });
 
 const dining = createDining({getUser: () => user, requireLogin, report: message});
+const plates = createPlates({getUser: () => user, requireLogin, report: message});
 
 render();
 sessionPromise = getCurrentUser().then(current => {

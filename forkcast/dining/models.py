@@ -1,12 +1,21 @@
 from django.db import models
 
-# Create your models here.
-    
+
+def dish_name_key(name):
+    """Normalized dish name: identifies the same recipe across source versions and dates.
+
+    Nutrislice sometimes issues a new food ID for a recurring dish, so plates and
+    recommendations match on this key (plus the menu's hall where that matters).
+    """
+    return ' '.join((name or '').split()).casefold()
+
+
 class Dish(models.Model):
     food_version_id = models.CharField(max_length=255, unique=True)
     food_id = models.CharField(max_length=255, db_index=True)
 
     name = models.CharField(max_length=255)
+    name_key = models.CharField(max_length=255, db_index=True, blank=True)
     description = models.TextField(blank=True)
     ingredients = models.TextField(blank=True)
 
@@ -41,9 +50,14 @@ class Dish(models.Model):
     has_nutrition_info = models.BooleanField(null=True, blank=True)
     source_food_json = models.JSONField(default=dict, blank=True)
 
+    def save(self, *args, **kwargs):
+        self.name_key = dish_name_key(self.name)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
-    
+
+
 class DiningHall(models.Model):
     hall_id = models.CharField(max_length=255, unique=True)
     name = models.CharField(max_length=255)
@@ -92,3 +106,21 @@ class MenuItem(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.station})"
+
+class RefreshRun(models.Model):
+    """One run of `manage.py refresh_menus`, so the deployed site can show whether the timer works."""
+
+    started_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=20, default='running')  # running, ok, failed, skipped, dry-run
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    menus = models.IntegerField(default=0)
+    items = models.IntegerField(default=0)
+    message = models.TextField(blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=['status', '-finished_at'], name='refresh_status_recent_idx')]
+
+    def __str__(self):
+        return f'{self.started_at:%Y-%m-%d %H:%M} {self.status}'

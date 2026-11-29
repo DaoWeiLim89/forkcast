@@ -7,6 +7,8 @@ from datetime import date, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from .models import dish_name_key
+
 
 BASE = 'https://nd.api.nutrislice.com'
 HALLS = {'58415': 'North Dining Hall', '58414': 'South Dining Hall'}
@@ -37,6 +39,7 @@ def food_values(food):
     version = hashlib.sha256(json.dumps(food, sort_keys=True).encode()).hexdigest()
     return {
         'food_version_id': version, 'food_id': str(food['id']), 'name': food['name'],
+        'name_key': dish_name_key(food['name']),
         'description': food.get('description') or '', 'ingredients': food.get('ingredients') or '',
         'serving_size_amount': number(serving.get('serving_size_amount')),
         'serving_size_unit': serving.get('serving_size_unit') or '',

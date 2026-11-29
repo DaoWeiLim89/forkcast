@@ -1,6 +1,7 @@
 import {api} from './api/data.js';
 import {dishAutocomplete} from './autocomplete.js';
 import {href, route} from './base.js';
+import {formatDate, forecastText} from './plates.js';
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const empty = text => `<p class="empty">${escape(text)}</p>`;
@@ -40,9 +41,12 @@ export function createDining({getUser, requireLogin, report}) {
       if (!selectedDate || !data.first_date || selectedDate < data.first_date || selectedDate > data.last_date) {
         $('#menu-date').value = data.default_date || data.last_date || '';
       }
-      $('#menu-availability').textContent = data.first_date
+      const refreshed = data.last_successful_refresh?.finished_at;
+      $('#menu-availability').textContent = (data.first_date
         ? `Available menus: ${data.first_date} through ${data.last_date}. Future menus may change.`
-        : 'Menus have not been published yet.';
+        : 'Menus have not been published yet.')
+        + (refreshed ? ` Menus last refreshed ${new Date(refreshed).toLocaleString()}.` : ' No automatic menu refresh has run yet.')
+        + (data.last_refresh?.status === 'failed' ? ' The most recent refresh failed.' : '');
       return data;
     }).finally(() => { metadataPromise = null; });
     return metadataPromise;
@@ -62,8 +66,21 @@ export function createDining({getUser, requireLogin, report}) {
       const params = new URLSearchParams({date:selectedDate,hall:$('#hall').value,meal});
       const data = await api(`menus/?${params}`);
       if (version !== menuVersion) return;
-      $('#menu-content').innerHTML = data.menus.length ? data.menus.map(menu => `<h2>${escape(menu.hall)} · ${escape(menu.meal)}</h2><div class="stations">${menu.stations.map((station,index) => `<details ${index === 0 ? 'open' : ''}><summary>${escape(station.name)} <span class="muted">${station.dishes.length}</span></summary>${station.dishes.map(dishRow).join('')}</details>`).join('')}</div>`).join('') : empty('No menu available for this selection. Try another date or meal.');
+      const plateLink = `/plates?${new URLSearchParams({date: selectedDate, hall: $('#hall').value, meal})}`;
+      $('#menu-content').innerHTML = data.menus.length ? data.menus.map(menu => `<div class="section-heading"><h2>${escape(menu.hall)} · ${escape(menu.meal)}</h2><a href="${escape(plateLink)}">Post a plate from this meal</a></div><div class="stations">${menu.stations.map((station,index) => `<details ${index === 0 ? 'open' : ''}><summary>${escape(station.name)} <span class="muted">${station.dishes.length}</span></summary>${station.dishes.map(dishRow).join('')}</details>`).join('')}</div>`).join('') : empty('No menu available for this selection. Try another date or meal.');
+      if (getUser() && data.menus.length) markRecommended(params, version);
     } catch (error) { if (version === menuVersion) $('#menu-content').innerHTML = empty(error.message); }
+  }
+  async function markRecommended(params, version) {
+    try {
+      const data = await api(`recommendations/?${params}&limit=8`);
+      if (version !== menuVersion) return;
+      for (const dish of data.results) {
+        for (const row of document.querySelectorAll(`#menu-content [data-open-dish="${dish.id}"] strong`)) {
+          row.insertAdjacentHTML('afterend', ` <span class="tag recommended" title="${escape(dish.reason)}">Recommended for you</span>`);
+        }
+      }
+    } catch { /* Badges are optional; the menu itself already loaded. */ }
   }
   $('#hall').addEventListener('change', loadMenu);
   $('#menu-date').addEventListener('change', () => { if ($('#menu-date').validity.valid && $('#menu-date').value) loadMenu(); });
@@ -98,6 +115,15 @@ export function createDining({getUser, requireLogin, report}) {
   function reviewMarkup(review) {
     return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score} / 5</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.comment)}</p>${review.media_url ? `<a href="${escape(review.media_url)}" target="_blank" rel="noopener noreferrer">View attachment</a>` : ''}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
   }
+  function scheduleMarkup(dish) {
+    const halls = (dish.schedule || []).map(hall => `<li><strong>${escape(hall.hall)}</strong>: ${hall.upcoming.length
+      ? `next on ${hall.upcoming.map(m => `${formatDate(m.date)} ${escape(m.meal)}`).join(', ')}`
+      : escape(forecastText(hall.forecast))}${hall.last_served ? ` <span class="muted">Last served ${formatDate(hall.last_served)}; served on ${hall.times_served} past days.</span>` : ''}</li>`).join('');
+    const often = (dish.often_with || []).map(other => `<li><button type="button" class="text-button" data-open-dish="${other.id}">${escape(other.name)}</button> <span class="muted">(${other.plates} plate${other.plates === 1 ? '' : 's'})</span></li>`).join('');
+    return `<h3>When it’s served</h3>${halls ? `<ul>${halls}</ul>` : '<p>Not on any menu we have.</p>'}`
+      + (often ? `<h3>Often eaten with</h3><ul>${often}</ul>` : '')
+      + `<p><a href="${href(`/plates?dish=${dish.id}`)}">See plates with this dish</a></p>`;
+  }
   async function openDish(id, target = '#dish-dialog-content') {
     const version = ++detailVersion;
     const container = $(target);
@@ -111,7 +137,7 @@ export function createDining({getUser, requireLogin, report}) {
         const [unit,...name] = key.split('_');
         return `<div class="nutrition-row"><span>${escape(name.join(' '))}</span><strong>${escape(value)} ${escape(unit)}</strong></div>`;
       }).join('');
-      container.innerHTML = `<h2>${escape(dish.display_name || dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div class="dish-details"><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p></div><div class="dish-reviews"><h3>Student reviews</h3><p>${escape(rating(dish))}</p><div class="trend" data-trend-dish="${id}"><p>How does it compare to usual today?</p><p><button type="button" data-trend-vote="1" aria-pressed="${dish.trend?.my_vote === 1}">👍 Better</button> <button type="button" data-trend-vote="0" aria-pressed="${dish.trend?.my_vote === 0}">😐 About average</button> <button type="button" data-trend-vote="-1" aria-pressed="${dish.trend?.my_vote === -1}">👎 Worse</button></p><p class="muted" data-trend-counts>${dish.trend?.better || 0} better · ${dish.trend?.average || 0} average · ${dish.trend?.worse || 0} worse</p></div>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score">${[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(own?.score) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="comment" maxlength="4000" rows="3">${escape(own?.comment || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}<h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}</div></div>`;
+      container.innerHTML = `<h2>${escape(dish.display_name || dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div class="dish-details"><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p>${scheduleMarkup(dish)}</div><div class="dish-reviews"><h3>Student reviews</h3><p>${escape(rating(dish))}</p><div class="trend" data-trend-dish="${id}"><p>How does it compare to usual today?</p><p><button type="button" data-trend-vote="1" aria-pressed="${dish.trend?.my_vote === 1}">👍 Better</button> <button type="button" data-trend-vote="0" aria-pressed="${dish.trend?.my_vote === 0}">😐 About average</button> <button type="button" data-trend-vote="-1" aria-pressed="${dish.trend?.my_vote === -1}">👎 Worse</button></p><p class="muted" data-trend-counts>${dish.trend?.better || 0} better · ${dish.trend?.average || 0} average · ${dish.trend?.worse || 0} worse</p></div>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score">${[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(own?.score) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="comment" maxlength="4000" rows="3">${escape(own?.comment || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}<h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}</div></div>`;
     } catch(error) { if(version === detailVersion) container.innerHTML=empty(error.message); }
   }
 
@@ -139,11 +165,17 @@ export function createDining({getUser, requireLogin, report}) {
     }catch(error){$('#suggestion-status').textContent=error.message;}finally{button.disabled=false;}
   });
 
+  function whyMarkup(signals) {
+    if (!signals || signals.own_rating != null) return '';
+    const share = Math.round(signals.collaborative_weight * 100);
+    const rows = [['Dish average + your survey', signals.survey], ['Dishes you rated that correlate with this one', signals.similar_dishes], ['Students with similar taste', signals.similar_students]];
+    return `<details class="why"><summary>Why this?</summary><ul>${rows.map(([label, value]) => `<li>${label}: ${value == null ? 'not enough data' : `${value} / 5`}</li>`).join('')}</ul><p class="muted">Your ratings decide ${share}% of the score; the survey-based estimate decides the rest. The more you rate, the more your ratings count.</p></details>`;
+  }
   async function loadRecommendations(){
     const version=++pageVersion;
     if(!getUser()){$('#recommendations-list').innerHTML=`<p>Sign in to see recommendations based on your saved preferences and ratings.</p><a href="${href('/sign-in?next=%2Frecommendations')}">Sign in</a>`;return;}
     $('#recommendations-list').innerHTML='<p>Finding dishes…</p>';
-    try{const data=await api('recommendations/');if(version!==pageVersion)return;$('#recommendations-list').innerHTML=data.results.map(d=>`<div class="recommended-dish">${dishRow(d)}${d.reason && d.reason !== 'From the latest archived menu' ? `<p class="muted">${escape(d.reason)}</p>` : ''}</div>`).join('')||empty('No dishes match your preferences.');}
+    try{const data=await api('recommendations/');if(version!==pageVersion)return;$('#recommendations-list').innerHTML=`<p class="muted">For ${formatDate(data.date)} · based on ${data.rated_count} of your ratings plus your survey.</p>`+(data.results.map(d=>`<div class="recommended-dish">${dishRow(d)}<p class="muted">Predicted ${escape(d.predicted_rating)} / 5${d.reason ? ` · ${escape(d.reason)}` : ''} · ${escape(d.meals.join(', '))}</p>${whyMarkup(d.signals)}</div>`).join('')||empty('No new dishes match your preferences.'))+(data.favorites?.length?`<h2>Your favorites on this menu</h2>${data.favorites.map(d=>`<div class="recommended-dish">${dishRow(d)}<p class="muted">${escape(d.reason)} · ${escape(d.meals.join(', '))}</p></div>`).join('')}`:'');}
     catch(error){if(version===pageVersion)$('#recommendations-list').innerHTML=empty(error.message);}
   }
 

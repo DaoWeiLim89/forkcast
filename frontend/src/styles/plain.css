@@ -116,3 +116,23 @@ dialog::backdrop { background: #0006; }
 .recommended-dish > p { padding: 0 18px; }
 .review-status { white-space: pre-line; }
 @media (max-width: 700px) { .dish-columns { grid-template-columns: 1fr; } .dish-columns .dish-reviews { order: -1; } .dish-row { padding: 12px; } }
+/* Plates */
+.plate-builder { border: 1px solid var(--green-border); padding: 0 16px 16px; margin: 20px 0; }
+.plate-builder > summary { padding: 14px 0; cursor: pointer; font-weight: 700; color: var(--green-dark); }
+.plate-choice { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 16px; border-top: 1px solid #eee; }
+.plate-choice label { margin: 0; font-weight: 400; }
+.plate-choice select { width: auto; min-width: 130px; }
+.plate-totals { position: sticky; bottom: 0; background: #fff; border-top: 2px solid var(--green); padding: 10px 0; margin-bottom: 0; }
+.plate-tabs { margin: 18px 0; }
+.plate-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; margin: 16px 0; }
+.plate-card:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+.plate-card img { width: 160px; height: 160px; object-fit: cover; border-radius: 4px; }
+.plate-items { margin: 6px 0; padding-left: 20px; }
+.availability:not(:empty) { margin-top: 12px; padding: 10px 14px; background: var(--green-soft); border-left: 3px solid var(--green); }
+.availability p { margin: 6px 0; }
+.watchlist { padding-left: 20px; }
+.watchlist li { margin: 10px 0; }
+.tag.recommended { background: #e4efe5; border-color: var(--green); color: var(--green-dark); font-weight: 600; }
+.why { padding: 0 18px 12px; }
+.why summary { cursor: pointer; color: var(--green); }
+@media (max-width: 600px) { .plate-card { grid-template-columns: 1fr; } .plate-card img { width: 100%; height: 200px; } .plate-choice { flex-wrap: wrap; } }

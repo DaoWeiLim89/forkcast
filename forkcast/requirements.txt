@@ -5,3 +5,5 @@ djangorestframework==3.18.3
 python-dotenv==1.2.4
 sqlparse==0.6.0
 typing_extensions==4.16.0
+Pillow==13.0.0
+anthropic==2.14.0

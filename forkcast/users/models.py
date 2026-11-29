@@ -49,6 +49,8 @@ class User(AbstractUser):
     """
 
     email = models.EmailField("email address", unique=True)
+    # Simulated students created by `manage.py seed_synthetic` for demo/evaluation data.
+    is_synthetic = models.BooleanField(default=False)
 
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"

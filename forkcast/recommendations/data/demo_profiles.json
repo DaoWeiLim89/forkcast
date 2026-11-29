@@ -1,0 +1,7939 @@
+{
+ "about": "Fictional student profiles written by AI agents for demo data. Load with: python manage.py seed_synthetic --profiles recommendations/data/demo_profiles.json. Accounts are marked is_synthetic, cannot log in, and are removed by seed_synthetic --clear.",
+ "profiles": [
+  {
+   "username": "ath_deadlift_dan",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Powerlifter, eats at North after evening lifts. Not a fish or seafood person."
+   },
+   "reviews": [
+    {
+     "dish": "Shrimp",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "Not for me, tasted fishy",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Imitation Crab Meat",
+     "hall": "North",
+     "score": 1,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 4,
+     "comment": "Grab four of these after lifting, always cold and ready to go",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Good base for the chicken, sometimes a little dry",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Chicken Sausage Link",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Malibu Burger",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Ham",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fine for a quick slice but not much protein",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-19"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Danny's Texas Chili",
+     "hall": "North",
+     "score": 4,
+     "comment": "Good heat level, wish there was more beef in it",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Solid protein, a little dry on the edges but I grab two pieces every night",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Philly Cheesesteak",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Loaded with meat, finally a sandwich that actually fills me up",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy edges this time, better than last week",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Shaved Ribeye",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Ribeye at the pho station is the move, ask for extra",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Orange Salmon Fillet",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "Tried it to eat healthier, still not a fish guy",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Hand Breaded Chicken Tenders",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Huge portion tonight and the breading stayed crunchy",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Chicken Patty Sandwich",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Peri Peri Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Glazed Meatloaf",
+     "hall": "North",
+     "score": 4,
+     "comment": "Tastes like home, glaze is sweet but it works",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Egg Whites",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Easy protein but pretty bland without hot sauce",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "username": "ath_southside_sofia",
+   "survey": {
+    "favorite_cuisines": [
+     "Mexican",
+     "American"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein",
+     "variety"
+    ],
+    "other_preferences": "Club soccer, always at South. Extra salsa on everything."
+   },
+   "reviews": [
+    {
+     "dish": "Sriracha",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Carne Asada Tacos",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Three tacos and I was full, nice char on the meat",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Smash Beef Patty",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Frijoles Charros",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Fried Egg",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Carne Asada",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 2,
+     "comment": "Pretty plain and kind of mushy",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Vegetarian Refried Beans",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Steak Fajita",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Papas Bravas (Spicy Potato)",
+     "hall": "South",
+     "score": 4,
+     "comment": "Wanted them crispier but the sauce is great",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Spicy Sausage Patty",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Verde Salsa Molcajete",
+     "hall": "South",
+     "score": 4,
+     "comment": "Bright and tangy, goes great on the eggs",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Chicken Tinga",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Smoky and actually spicy, more of this please",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Camarones a la Diabla",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Shrimp cooked right and the sauce had real kick",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Pollo A La Brasa",
+     "hall": "South",
+     "score": 4,
+     "comment": "Skin was crispy, could use a spicier sauce on the side",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Cooked Lime Carne Asada",
+     "hall": "South",
+     "score": 5,
+     "comment": "Best thing at South, charred and juicy",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Roja Salsa Molcajete",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Grilled Chicken Asada",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "Tacos Al Pastor",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Pineapple bits were a nice touch",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 2,
+     "comment": "Too sweet and kind of dry today",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3,
+     "comment": "Fine but bland, I cover it in sriracha",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Churros",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Quesadilla Action Station",
+     "hall": "South",
+     "score": 4,
+     "comment": "Line was long but worth it, add the asada",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Mexican Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Fluffy and seasoned well, goes with everything at the taco line",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "username": "ath_tempo_tara",
+   "survey": {
+    "favorite_cuisines": [
+     "Mediterranean",
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "vegetables",
+     "taste"
+    ],
+    "other_preferences": "Cross country, cutting for race season. Lean protein, lots of vegetables, light on sauces."
+   },
+   "reviews": [
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Grilled Vegetable Plate",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Char Grilled Zucchini",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Mediterranean Bowl",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Lots of veggies and chicken, exactly what I want after a workout",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Insaf's Cucumber Salad",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Fresh and crunchy, the dressing is light",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Egg Whites",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "My go to breakfast, light and high protein",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "North",
+     "score": 2,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Lemon Grilled Salmon",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Fresh Cinnamon Rolls",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "Way too much icing, basically a dessert",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Baba Ghanoush",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Tabouleh",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Turkey Club Salad",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Garlic Broccolini",
+     "hall": "North",
+     "score": 4,
+     "comment": "Still had some snap, not overcooked like usual",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 2,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Roasted Balsamic Brussel Sprouts",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lean and simple, perfect while I am cutting",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "South",
+     "score": 2,
+     "comment": "Way too greasy for me while cutting",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Citrus Herb Salmon",
+     "hall": "South",
+     "score": 4,
+     "comment": "Moist and not too salty",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Spring Mix",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Chicken Souvlaki",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lots of chicken and the tzatziki on the side was nice",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Danny's Texas Chili",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Too spicy for me, couldn't finish the bowl",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Filling without being heavy, great after a long run",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "ath_rowing_raj",
+   "survey": {
+    "favorite_cuisines": [
+     "Indian",
+     "Chinese"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Rower, eats a ton of rice. Loves curries and anything with real heat."
+   },
+   "reviews": [
+    {
+     "dish": "Chicken Massaman Curry",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Mild Chili Crisp",
+     "hall": "North",
+     "score": 3,
+     "comment": "Not enough heat, I go for the spicy one",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Cilantro Chutney",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-19"
+    },
+    {
+     "dish": "Lamb Curry",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Tender lamb and a good amount of spice",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Curry Beef with Coconut",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Jollof Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Smoky and well seasoned, nice change of pace",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Raita Kachumbar",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Beef Vindaloo",
+     "hall": "North",
+     "score": 5,
+     "comment": "Finally real heat in a dining hall",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Kashmiri Chicken Curry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Makes the ramen way better",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Steamed Basmati Rice",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "North",
+     "score": 3,
+     "comment": "Plain and soft, really needs some seasoning",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "Naan",
+     "hall": "South",
+     "score": 4,
+     "comment": "Warm and soft, perfect for scooping up curry",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Tikka Masala Chicken",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Butter Chicken",
+     "hall": "North",
+     "score": 5,
+     "comment": "Rich and creamy, pile it on basmati",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3,
+     "comment": "Decent protein but bland compared to the curries",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Aloo Gobi (potatoes & cauliflower)",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Roti Paratha",
+     "hall": "North",
+     "score": 4,
+     "comment": "Flaky and warm, I grab two",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Coconut Curry Shrimp",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Pakora Vegetable",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Balti Beef",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Great sauce, beef was a bit chewy though",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "username": "ath_bulk_season_ben",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Italian"
+    ],
+    "spice_preference": "any",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Bulking. Big portions and lots of calories; carbs are fine but desserts are not worth the stomach space."
+   },
+   "reviews": [
+    {
+     "dish": "Bacon",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Garlic Knots",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "All American Double Burger",
+     "hall": "North",
+     "score": 5,
+     "comment": "Two patties and plenty of cheese, exactly what I need",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Chicken Alfredo",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Huge scoop, creamy and heavy in a good way",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Chix Parmigiana",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy cutlet with plenty of cheese, went back for seconds",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Rodeo Burger",
+     "hall": "North",
+     "score": 4,
+     "comment": "Onion rings on top make it, bun got a little soggy",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Pepperoni Pizza",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 2,
+     "comment": "Fell apart and not enough protein",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "Reliable, I add it to my pasta for extra protein",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Vodka Sauce Pasta",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Sugar Cookie",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Not worth the calories, would rather have another burger",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Beef and Pork Meatball",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Smoked Brisket",
+     "hall": "South",
+     "score": 5,
+     "comment": "Smoky and tender, they should have this every week",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Bolognese Pasta",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Meaty sauce and a big portion, filled me up after leg day",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Mushroom & Swiss Burger",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 5,
+     "comment": "Double it up and it is the perfect bulk meal",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Grilled Chicken Parmigiana",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Steak Pepito",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "username": "ath_lacrosse_leo",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "American"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein",
+     "variety"
+    ],
+    "other_preferences": "Club lacrosse. Lives at the stir-fry and ramen stations, the spicier the better."
+   },
+   "reviews": [
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Chef's Ann Kim Korean Bulgogi",
+     "hall": "North",
+     "score": 5,
+     "comment": "Sweet, savory, and tons of meat",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Tonkotsu Broth",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Rich and creamy, way better than the curry broth",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Soft Boiled Ramen Egg",
+     "hall": "North",
+     "score": 5,
+     "comment": "Jammy yolk every single time",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Orange Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Too sweet, I want more heat",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Spicy Sesame Chicken",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Pork Belly",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "General Tso Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Steamed Jasmine Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Beef & Broccoli",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Kimchi Fried Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Mongolian Beef",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "SDH Stir-fry Bar",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Built mine with double beef, the wait is the only downside",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Ramen Bar",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Black Pepper Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Kimchi & Chicken Potsticker",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy bottoms, the kimchi gives it a nice kick",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Bibimbap",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "South",
+     "score": 5,
+     "comment": "Put this on everything, crunchy and actually spicy",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Velveted Beef for Stirfry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "General Tso Premium",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Sweet & Sour",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Way too sweet and gloopy for me",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fine when the stir-fry line is too long",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Pasta Stir-Fry Station",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Spicy Korean Chicken Wings",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Egg Roll",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-25"
+    },
+    {
+     "dish": "Drunken Noodles with Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "Wide noodles were chewy in a good way",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "ath_swim_mei",
+   "survey": {
+    "favorite_cuisines": [
+     "Mediterranean",
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [
+     "gluten-free"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "vegetables",
+     "taste"
+    ],
+    "other_preferences": "Swimmer, gluten-free. Loves salmon and rice bowls, skips bread and anything breaded."
+   },
+   "reviews": [
+    {
+     "dish": "Grilled Chicken Breast",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-03"
+    },
+    {
+     "dish": "Baked Sweet Potatoes",
+     "hall": "South",
+     "score": 4,
+     "comment": "Soft all the way through, easy carbs",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Coconut Curry Tilapia",
+     "hall": "North",
+     "score": 3,
+     "comment": "A bit too spicy for me but the fish was cooked well",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Vegan Matcha Chia Pudding",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Texture was too slimy for me",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Salmon Piccata",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Poke Bowl",
+     "hall": "South",
+     "score": 5,
+     "comment": "Fresh fish and good rice, wish this was here more than a few days",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Lemon Grilled Asparagus",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Avocado",
+     "hall": "South",
+     "score": 4,
+     "comment": "Ripe today, great on top of the salmon",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Blackened Catfish",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Shrimp",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Citrus Herb Salmon",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Lemon Grilled Salmon",
+     "hall": "South",
+     "score": 5,
+     "comment": "Flaky and lemony, best protein option here",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Sauteed Mushrooms",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Cauliflower Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Creamy Garlic Butter Tuscan Salmon",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Rich sauce but worth it on a heavy training day",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Fresh Salmon Poke Cubes",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Orange Salmon Fillet",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Simple and safe for gluten-free, cooked well today",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Roasted Cod w/Tapenade",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Camarones a la Diabla",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Way too spicy for me",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Grilled Citrus Mahi Mahi",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Nicely charred and not dry at all",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "username": "ath_lineman_marcus",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "none",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "convenience",
+     "taste"
+    ],
+    "other_preferences": "Football. Needs huge portions of meat and potatoes. Does not do spicy food."
+   },
+   "reviews": [
+    {
+     "dish": "Spicy 6 Alarm Burger",
+     "hall": "South",
+     "score": 1,
+     "comment": "Could not finish it, my mouth was on fire",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Danny's Texas Chili",
+     "hall": "South",
+     "score": 2,
+     "comment": "Way too spicy for me, had to grab a milk",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Glazed Meatloaf",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Fried Buttermilk Chicken",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Juicy inside and crunchy outside, big pieces",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Smothered Pork Chop",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy and they let me take a big pile",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Philly Cheesesteak",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lots of meat, worth the walk to North",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Wine Braised Short Ribs",
+     "hall": "North",
+     "score": 5,
+     "comment": "Best meal of the semester, wish the portion was bigger",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Herb Crusted Pork Loin",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Sausage",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Smoked Pork Ribs",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Grilled Hot Dog",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Hash Browns",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Beef Pot Roast",
+     "hall": "North",
+     "score": 5,
+     "comment": "Fall apart tender, tastes like Sunday dinner",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Beef Au Poivre",
+     "hall": "South",
+     "score": 4,
+     "comment": "Pepper crust was a bit much but the steak was great",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "Garlic & Herb Roasted Turkey Breast",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Cowboy Burger",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-01"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "Mushy and not filling at all",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Smash Beef Patty",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Grab three patties, skip the bun",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "South",
+     "score": 4,
+     "comment": "Creamy and hot, great with the pot roast gravy",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "username": "ath_climb_noa",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mediterranean"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [
+     "dairy-free"
+    ],
+    "allergies": [
+     "Dairy"
+    ],
+    "meal_priorities": [
+     "protein",
+     "variety",
+     "taste"
+    ],
+    "other_preferences": "Climbing team. Dairy allergy, so mostly stir-fry, rice bowls, pho, and grilled meats."
+   },
+   "reviews": [
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Chix Harissa Grilled",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Hummus Kalamata Olive",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Kimchi & Chicken Potsticker",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Beef & Broccoli",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Tender beef and the broccoli was not overcooked",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Banh Pho Rice Noodles",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Phoenix Bean Tofu",
+     "hall": "North",
+     "score": 4,
+     "comment": "Firm tofu and good sauce, surprisingly filling",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Chicken Shawarma",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Well seasoned, I skip the garlic sauce",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Steamed Jasmine Rice",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Tofu Mongolian DH",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Pho Bowl",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Broth was hot and fragrant, perfect after practice",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Baby Bok Choy",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "South",
+     "score": 3,
+     "comment": "A bit oily today, usually better than this",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Mongolian Beef",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Gyro Beef & Lamb Slices",
+     "hall": "South",
+     "score": 4,
+     "comment": "Thin slices with crispy edges, good protein",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Mujaddara (Rice & Lentils)",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "SDH Stir-fry Bar",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Shaved Ribeye",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Cooks right in the hot broth, so good",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Vegan Chocolate Mousse",
+     "hall": "North",
+     "score": 3,
+     "comment": "Nice to have a dairy-free dessert, a bit too sweet",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Edamame",
+     "hall": "South",
+     "score": 4,
+     "comment": "Easy protein snack, a little salt and they are great",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Creamy Hummus with Tahini",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Charred-Aromatic Pho Broth",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "username": "ath_volley_kat",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Mexican"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "convenience"
+    ],
+    "other_preferences": "Volleyball with early practice, so breakfast is my biggest meal. Big on eggs."
+   },
+   "reviews": [
+    {
+     "dish": "Large Fresh Egg",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Fried Egg",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Omelet Station",
+     "hall": "South",
+     "score": 5,
+     "comment": "Worth waking up for, they add as much spinach as you want",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Plain Bagels",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Cheese & Bacon Egg Bites",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Great grab and go before practice",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Spinach & Feta Frittata",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Egg Whites",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Red Velvet Pancakes",
+     "hall": "North",
+     "score": 2,
+     "comment": "Too sugary for breakfast before practice",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Hash Brown Patty",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Fresh Cinnamon Rolls",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Egg & Bacon Quesadilla",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Melty and filling, perfect after morning lift",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Loaded Breakfast Burrito",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Chicken Fajita",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Steak & Egg Bagel Sandwich",
+     "hall": "South",
+     "score": 5,
+     "comment": "Steak was tender, keeps me full until lunch",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Buttermilk Pancakes",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fluffy but too sweet with syrup, need protein with it",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Eggs Benedict",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Chicken Breakfast Sausage Links",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Fine with peanut butter mixed in, a bit watery today",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Burrito Bowl",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lots of chicken and beans, keeps me full through practice",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Huevos Rancheros con Chorizo",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Liked it but a little spicy for me",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "The Sunrise Skillet",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 4,
+     "comment": "Easy to grab on the way to morning lift",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "French Toast Sticks",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Avocado",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "username": "veg_tofu_tina",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mediterranean"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [
+     "vegan",
+     "dairy-free"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "vegetables",
+     "taste"
+    ],
+    "other_preferences": "Always looking for tofu or tempeh. Stir-fry person."
+   },
+   "reviews": [
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Best vegan breakfast on campus, peppers and onions actually have flavor",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Crispy Tofu",
+     "hall": "South",
+     "score": 5,
+     "comment": "Super crispy outside, soft inside. Please serve this more often",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Phoenix Bean Tofu",
+     "hall": "South",
+     "score": 4,
+     "comment": "Silky tofu, would love a spicier sauce option",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Tofu Mongolian DH",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sweet savory sauce, good amount of tofu",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Mediterranean Grilled Tofu",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Smoked Tempeh",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Smoky and firm, great protein",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Edamame",
+     "hall": "South",
+     "score": 4,
+     "comment": "Lightly salted, easy protein snack",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "SDH Stir-fry Bar",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "I load up on bok choy and tofu every time",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Baby Bok Choy",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Buddha's Delight",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Huge mix of veggies, sauce is a bit thin",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fine but needs some garlic or soy",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Thai Vegan Broth",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Yaki Soba Noodles",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Steamed Vegetable Pot Sticker",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Wrapper a bit gummy but the filling is nice",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Mild Chili Crisp",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Snow Pea Pods",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Vegan Kimchi",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Plant Based Breaded Chick'n Tender",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Kind of dry and too much breading",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "South",
+     "score": 2,
+     "comment": "Soggy by the time I got them",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Thai Vegetable Curry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Rich coconut curry, wish there were more vegan entrees like this",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Garlic Broccolini",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "username": "veg_chickpea_charlie",
+   "survey": {
+    "favorite_cuisines": [
+     "Indian",
+     "Mediterranean"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [
+     "vegan"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein",
+     "variety"
+    ],
+    "other_preferences": "Chickpeas and lentils in anything. The spicier the better."
+   },
+   "reviews": [
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 5,
+     "comment": "Actually spicy and the chickpeas are tender. Favorite dish here",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Aloo Gobi (potatoes & cauliflower)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Great spice blend, could be hotter for me",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 4,
+     "comment": "Crunchy, goes great with the hummus",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Hummus Kalamata Olive",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Creamy Hummus with Tahini",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Baba Ghanoush",
+     "hall": "South",
+     "score": 4,
+     "comment": "Nice smoky flavor, could use more lemon",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Tabouleh",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Fresh but heavy on the bulgur",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Mujaddara (Rice & Lentils)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy onions on top make it",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Jerusalem Garbanzo",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Steamed Basmati Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "I put this on literally everything",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Sriracha",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Insaf's Cucumber Salad",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Thai Vegetable Curry",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 3,
+     "comment": "Falls apart a bit, needs more seasoning",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Bland, I bring my own spice",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Roasted Cauliflower",
+     "hall": "South",
+     "score": 4,
+     "comment": "Nice browning on the edges",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Vegan Minestrone Soup",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Long Grain Rice",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Plain filler, a little mushy",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Vegan Chocolate Mousse",
+     "hall": "South",
+     "score": 4,
+     "comment": "Did not expect a vegan dessert to be this good",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Cauliflower Rice",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Tostones (Twice-Fried Green Plantains)",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "username": "veg_plantbased_pri",
+   "survey": {
+    "favorite_cuisines": [
+     "Mexican",
+     "Mediterranean"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [
+     "vegan",
+     "gluten-free"
+    ],
+    "allergies": [
+     "Wheat"
+    ],
+    "meal_priorities": [
+     "vegetables",
+     "variety",
+     "taste"
+    ],
+    "other_preferences": "Gluten-free vegan, so I live at the salad bar and roasted veggies."
+   },
+   "reviews": [
+    {
+     "dish": "Spring Mix",
+     "hall": "South",
+     "score": 4,
+     "comment": "Always fresh, my base for every lunch",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Avocado",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Ripe almost every time, makes my salad",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Filling and the lemon dressing is light",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Roasted Root Vegetables",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Well seasoned and naturally gluten-free, love it",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Roasted Butternut Squash",
+     "hall": "South",
+     "score": 5,
+     "comment": "Perfectly caramelized, tastes like fall",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Baked Sweet Potatoes",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Char Grilled Zucchini",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Grilled Vegetable Plate",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Ratatouille w Basil-Mint Oil",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Herby and fresh, great vegan option",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Provencal Vegetables Hot-Pot",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Vegetarian Black Beans",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Caraotas Negras (Black Beans)",
+     "hall": "North",
+     "score": 4,
+     "comment": "Flavorful beans, great over rice",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Cilantro Lime Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Baby Carrots",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Celery Sticks",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Kind of limp and warm today",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Sauteed Mushrooms",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Saute Garlicky Kale",
+     "hall": "South",
+     "score": 4,
+     "comment": "Garlicky as promised, a little oily",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Roasted Balsamic Brussel Sprouts",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy leaves and sweet balsamic glaze",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Vegan Coconut Mousse",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Vegan Matcha Chia Pudding",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Matcha flavor is subtle, texture is good",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Cauliflower Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Yuca Fries",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Too greasy for me, sadly",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Escabeche Pickled Vegetables",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Plant Based Mozzarella",
+     "hall": "South",
+     "score": 2,
+     "comment": "Does not really melt, wish there were better vegan cheese",
+     "date": "2026-09-02"
+    }
+   ]
+  },
+  {
+   "username": "veg_cheesy_sam",
+   "survey": {
+    "favorite_cuisines": [
+     "Italian",
+     "American"
+    ],
+    "spice_preference": "any",
+    "dietary_restrictions": [
+     "vegetarian"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Vegetarian but not a salad person. Pasta and pizza are my comfort food."
+   },
+   "reviews": [
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 4,
+     "comment": "Reliable, crust is good when it is fresh out",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Margherita Pizza",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Fresh basil and good mozzarella, better than the regular cheese",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy and very cheesy, perfect with tomato soup",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Tomato Bisque Soup",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Pesto",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Vodka Sauce Pasta",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Creamy and a little kick, go-to dinner",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Alfredo",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Marinara",
+     "hall": "South",
+     "score": 3,
+     "comment": "A little watery, needs more garlic",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Wild Mushroom Risotto",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Creamy and rich, generous portion",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Eggplant Parmesan",
+     "hall": "North",
+     "score": 4,
+     "comment": "Crispy eggplant, lots of cheese",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Vegetarian Lasagna Rolls",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Cacio e Pepe",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Garlic Knots",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Garlic Parmesan Breadsticks",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Spring Mix",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2,
+     "comment": "Pretty plain, needs parmesan at least",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Pasta Alla Norma",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Soft in the middle, I always grab two",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Fried Breaded Mozzarella Cheese Sticks",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 2,
+     "comment": "Not for me, pretty flavorless",
+     "date": "2026-10-10"
+    }
+   ]
+  },
+  {
+   "username": "veg_grainbowl_gia",
+   "survey": {
+    "favorite_cuisines": [
+     "Mediterranean",
+     "Indian"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [
+     "vegetarian"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "vegetables",
+     "protein",
+     "variety"
+    ],
+    "other_preferences": "I build grain bowls: quinoa or couscous, roasted veggies, feta, hummus."
+   },
+   "reviews": [
+    {
+     "dish": "Quinoa",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Fluffy, good base for a bowl",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "North",
+     "score": 5,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Feta Lemon Orzo",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Bright lemon flavor, love it cold too",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Feta Cheese",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Hummus Kalamata Olive",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Salty olive flavor, great on bowls",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Tabouleh",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lots of parsley, very fresh",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Baba Ghanoush",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Insaf's Cucumber Salad",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Spanakotia with Cheese & Spinach",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Vegetable Mediterranean Grilled",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Nicely charred peppers and zucchini",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Roasted Greek Potatoes",
+     "hall": "North",
+     "score": 4,
+     "comment": "Lemony and herby, crispy edges",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Jerusalem Salad",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Mediterranean Salad",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Feta Mint Couscous Salad",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Mint and feta combo is great",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Naan",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 4,
+     "comment": "Good with basmati, medium spice",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Steamed Basmati Rice",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "North",
+     "score": 2,
+     "comment": "Too greasy, I usually skip them",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Vegetable Moussaka",
+     "hall": "South",
+     "score": 4,
+     "comment": "Hearty, nice layer of eggplant",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Gremolata Asparagus",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Garlic Broccolini",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-30"
+    }
+   ]
+  },
+  {
+   "username": "veg_eggcellent_eli",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Mexican"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [
+     "vegetarian"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "convenience",
+     "taste"
+    ],
+    "other_preferences": "Lifting, so I need protein without meat. Eggs, beans, tofu."
+   },
+   "reviews": [
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 4,
+     "comment": "Fluffy most mornings, sometimes a bit dry later on",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Egg Whites",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Easy protein, I add salsa",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Omelet Station",
+     "hall": "South",
+     "score": 5,
+     "comment": "Made to order with spinach and peppers, worth the wait",
+     "date": "2026-11-25"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 4,
+     "comment": "Good protein, I add an egg on top",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Fried Egg",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Vegetarian Black Beans",
+     "hall": "South",
+     "score": 4,
+     "comment": "Good seasoning, I get a double scoop",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Vegetarian Refried Beans",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "3 Bean Shakshuka",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Tons of protein and the tomato sauce is great",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Spinach & Feta Frittata",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Garden Quiche",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Edamame",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Black Bean & Sweet Potato Burrito",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Big and filling, great post-workout",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Bean and Cheese Pupusa",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Plain Bagels",
+     "hall": "North",
+     "score": 3,
+     "comment": "A bit stale sometimes by lunch",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Plant Based Breaded Chick'n Tender",
+     "hall": "South",
+     "score": 3,
+     "comment": "Okay texture but low protein for the size",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Calabacitas",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Cauliflower Rice",
+     "hall": "South",
+     "score": 2,
+     "comment": "Not filling at all for me",
+     "date": "2026-09-24"
+    }
+   ]
+  },
+  {
+   "username": "veg_spicy_sol",
+   "survey": {
+    "favorite_cuisines": [
+     "Mexican",
+     "Indian",
+     "Chinese"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [
+     "vegetarian"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Heat lover. I hit the sauce bar every meal."
+   },
+   "reviews": [
+    {
+     "dish": "Vegetable Samosas",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Flaky, spiced potato filling, go great with chutney",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Tamarind & Date Chutney",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Pakora Vegetable",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Aloo Gobi (potatoes & cauliflower)",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "South",
+     "score": 5,
+     "comment": "Seriously good chili crisp, crunchy and numbing",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Sriracha",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Roja Salsa Molcajete",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Smoky and actually spicy, love it",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Verde Salsa Molcajete",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Calabacitas",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Bean and Cheese Pupusa",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Black Bean & Sweet Potato Burrito",
+     "hall": "South",
+     "score": 4,
+     "comment": "Could use more heat but solid filling",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Papas Bravas (Spicy Potato)",
+     "hall": "South",
+     "score": 4,
+     "comment": "Crispy, sauce has decent heat",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Gochujang Mushrooms",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sweet heat, really meaty texture",
+     "date": "2026-11-01"
+    },
+    {
+     "dish": "Tofu Mongolian DH",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Thai Vegetable Curry",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Mexican Street Corn",
+     "hall": "South",
+     "score": 4,
+     "comment": "Creamy with chili and lime, so good",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Quesadilla Action Station",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Cilantro Lime Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2,
+     "comment": "No seasoning at all on these",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Needs a lot of hot sauce to be interesting",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Fresh Jalapeno Peppers",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Kale Color Krunch",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-14"
+    }
+   ]
+  },
+  {
+   "username": "veg_lean_logan",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Mediterranean"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "protein",
+     "vegetables"
+    ],
+    "other_preferences": "Training for a marathon. Lean protein plus a big pile of veggies."
+   },
+   "reviews": [
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "Consistent and lean, pairs well with quinoa",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-01"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Great carb source, always cooked through",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Egg Whites",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "South",
+     "score": 4,
+     "comment": "Simple and filling before a long run",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Grilled Citrus Mahi Mahi",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Light and flaky, bright citrus",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Lemon Grilled Salmon",
+     "hall": "North",
+     "score": 5,
+     "comment": "Flaky and not overcooked, great lighter dinner",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Peri Peri Grilled Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Double Grilled Chicken Breast Chunks",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Spring Mix",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Roasted Broccoli",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Garlic Broccolini",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Lemon Grilled Asparagus",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Fresh, snappy, and not overcooked",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 2,
+     "comment": "Way too greasy for me",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "I skip these, way too oily",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Chicken Sausage Link",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "North",
+     "score": 2,
+     "comment": "Heavy, sat in my stomach all afternoon",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Southwest Salad",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-04"
+    }
+   ]
+  },
+  {
+   "username": "veg_greens_gwen",
+   "survey": {
+    "favorite_cuisines": [
+     "Mediterranean",
+     "Italian"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [
+     "nut-free"
+    ],
+    "allergies": [
+     "Tree Nuts"
+    ],
+    "meal_priorities": [
+     "vegetables",
+     "variety"
+    ],
+    "other_preferences": "Mostly plants with some fish. Tree nut allergy so I skip pesto."
+   },
+   "reviews": [
+    {
+     "dish": "Spring Mix",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Mediterranean Salad",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Lots of olives and cucumber, feels fresh",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Roasted Cauliflower",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Roasted Root Vegetables",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Roasted Butternut Squash",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sweet and tender, a fall favorite",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Saute Garlicky Kale",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Grilled Zucchini w/Parmesan",
+     "hall": "South",
+     "score": 4,
+     "comment": "Simple and nicely charred every time",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Coffee Rubbed Mahi Mahi",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Interesting rub, a little dry",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Grilled Citrus Mahi Mahi",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Citrus Herb Salmon",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Vegan Minestrone Soup",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Butternut Squash Soup",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Smooth and cozy, not too heavy",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Ratatouille w Basil-Mint Oil",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Sauteed Mushrooms",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Garlic and Parmesan Broccoli",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Tomato Bisque Soup",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Cherry Tomato Halves",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Avocado",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3,
+     "comment": "Fine, but sometimes a bit underseasoned",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Fried Tater Tots",
+     "hall": "South",
+     "score": 2,
+     "comment": "Too heavy and fried for me",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Roasted Balsamic Brussel Sprouts",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Wild Mushroom Risotto",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Haricot Verts",
+     "hall": "South",
+     "score": 4,
+     "comment": "Crisp tender green beans, nice garlic",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Pasta Alla Norma",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-06"
+    }
+   ]
+  },
+  {
+   "username": "veg_balanced_ben",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mexican",
+     "Indian"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "vegetables",
+     "variety",
+     "taste"
+    ],
+    "other_preferences": "Rice bowls with lots of veggies. Trying to eat lighter this semester."
+   },
+   "reviews": [
+    {
+     "dish": "Poke Bowl",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Fresh fish and lots of toppings, wish it was more frequent",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Bibimbap",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Lots of veggies and the gochujang is great",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Korean Rice Bowl",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "SDH Stir-fry Bar",
+     "hall": "South",
+     "score": 4,
+     "comment": "Pile on veggies and it is a great light dinner",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Burrito Bowl",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Edamame",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Baby Bok Choy",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Thai Vegetable Curry",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Pho Bowl",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Broth is aromatic and lots of herbs on the side",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Cilantro Lime Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Black Beans",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "General Tso Premium",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Tasty but super heavy and sweet",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Egg Roll",
+     "hall": "South",
+     "score": 2,
+     "comment": "Greasy and mostly cabbage inside",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Kimchi Fried Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Tangy and a little spicy, good portion",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Bean Sprouts",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 2,
+     "comment": "Too heavy and way too breaded",
+     "date": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "username": "intl_curry_carlos",
+   "survey": {
+    "favorite_cuisines": [
+     "Indian",
+     "Mediterranean"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "Would eat curry every day if I could. More vindaloo please."
+   },
+   "reviews": [
+    {
+     "dish": "Lamb Curry",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lamb was a little chewy but the gravy was great.",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Naan",
+     "hall": "North",
+     "score": 4,
+     "comment": "Soft and warm, perfect for scooping curry.",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 2,
+     "comment": "Pretty standard, nothing exciting.",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Vegetable Samosas",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Coconut Curry Tilapia",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Flatbread Naan",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Curry Beef with Coconut",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Beef Vindaloo",
+     "hall": "South",
+     "score": 5,
+     "comment": "Actually spicy for once, the vinegar tang is there. Loved it.",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Rendang Beef Curry",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Beef was tender and the coconut and spices cooked down nicely.",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Steamed Basmati Rice",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Green Curry Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Raita Kachumbar",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Chicken Massaman Curry",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Kashmiri Chicken Curry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Deep red color, warm spice, not too hot. Great over basmati.",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Aloo Gobi (potatoes & cauliflower)",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Nice turmeric flavor, cauliflower a bit mushy.",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Cilantro Chutney",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Panang Curry Beef",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 4,
+     "comment": "Chickpeas were soft, could use more heat but solid.",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Tikka Masala Chicken",
+     "hall": "North",
+     "score": 5,
+     "comment": "Sauce is rich and creamy, good chunks of chicken. Best thing at North.",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "username": "intl_southside_salsa",
+   "survey": {
+    "favorite_cuisines": [
+     "Mexican"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "South's Mexican station is my go-to. Always adding salsa."
+   },
+   "reviews": [
+    {
+     "dish": "Quesadilla Action Station",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Walking Taco",
+     "hall": "South",
+     "score": 3,
+     "comment": "Fun but more nacho than taco.",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Carne Asada Torta",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Churros",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Warm and crispy, cinnamon sugar on point.",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Fajita Beef",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Chili Lime Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Salsa De Ajo",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Garlicky but not much heat.",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Quesadilla Campechuana",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Cheesy and crispy, the meat filling was well seasoned.",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Vegetarian Refried Beans",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Cooked Lime Carne Asada",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Nice char and the lime comes through. Great in a bowl.",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Black Bean & Sweet Potato Burrito",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Mexican Pozole",
+     "hall": "South",
+     "score": 5,
+     "comment": "Hominy was perfect and the broth had real chile depth. Need this weekly.",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Salsa Roja Tatemada",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Verde Salsa Molcajete",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Cilantro Lime Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Good lime flavor, rice not mushy.",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Huevos Rancheros con Chorizo",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Carne En Su Jugo",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Brothy beef with bacon and beans, so comforting.",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Steak Fajita",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "Plain pasta, no flavor.",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Roja Salsa Molcajete",
+     "hall": "South",
+     "score": 5,
+     "comment": "Smoky and actually hot. Put it on everything.",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Carne Asada Tacos",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Chipotle Ranch",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Grilled Hot Dog",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Tacos Al Pastor",
+     "hall": "South",
+     "score": 5,
+     "comment": "Pineapple and pork combo is perfect, tastes like a real taqueria.",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Loaded Breakfast Burrito",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "username": "intl_chili_crisp_maya",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mexican"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "If there's chili crisp, I'm putting it on it."
+   },
+   "reviews": [
+    {
+     "dish": "Pork Potsticker",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Kimchi & Chicken Potsticker",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy bottoms, dipped in chili crisp, perfect.",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "General Tso Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "South",
+     "score": 2,
+     "comment": "Bland, needs something.",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Phoenix Bean Tofu",
+     "hall": "South",
+     "score": 4,
+     "comment": "Silky tofu in a savory bean sauce, I add extra chili crisp.",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Tofu Mongolian DH",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Spicy Sesame Chicken",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Yaki Soba Noodles",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Sriracha",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Mild Chili Crisp",
+     "hall": "South",
+     "score": 3,
+     "comment": "Fine but I'd rather have the spicy one.",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Mongolian Beef",
+     "hall": "North",
+     "score": 4,
+     "comment": "Sweet and savory, beef was tender.",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Hand Breaded Chicken Tenders",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Soft Boiled Ramen Egg",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Jammy yolk, nicely marinated.",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 3,
+     "comment": "Better with chili crisp on top honestly.",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Chicken Noodle Soup",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Baby Bok Choy",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Egg Roll",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "North",
+     "score": 5,
+     "comment": "The crunchy garlic bits are the best part. I put it on everything.",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Curry Broth",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Ramen Noodles",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Ramen Bar",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Stir-fried Szechuan Rice",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Has some real numbing spice, loved it.",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Serrano Chili Peppers",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "intl_seoul_food_jin",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mexican"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "Korean food is my favorite. Wish there was a Korean station every week."
+   },
+   "reviews": [
+    {
+     "dish": "Long Grain Rice",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Orange Chicken",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Bibimbap",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Lots of veggies and good gochujang sauce, wish the rice got crispier.",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Kimchi Fried Rice",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Good kimchi funk, a little heat, great with a fried egg.",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Gochujang Mushrooms",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sweet and spicy glaze, mushrooms were meaty.",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "White Sesame Seed",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Sweet & Sour Chicken",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Too sweet for me.",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Spicy Korean Chicken Wings",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sticky, a bit spicy, good crunch.",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Chef's Ann Kim Korean Bulgogi",
+     "hall": "North",
+     "score": 5,
+     "comment": "Sweet soy marinade, tastes close to home cooking. Best day of the week.",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Spam Fried Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Salty in a good way, the Spam was crispy.",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Kimchi & Chicken Potsticker",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Glazed Meatloaf",
+     "hall": "North",
+     "score": 2,
+     "comment": "Dry and bland.",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Vegan Kimchi",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Korean Chicken for Bowl",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Ramen Bar",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Kale Sauteed Bibimbap",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Bean Sprouts Bibimbap",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Soft Boiled Ramen Egg",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Korean Rice Bowl",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Solid bowl, I add kimchi on the side.",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "username": "intl_med_bowl_nora",
+   "survey": {
+    "favorite_cuisines": [
+     "Mediterranean",
+     "Indian"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "vegetables",
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "Love bold herbs and garlic, but not much heat."
+   },
+   "reviews": [
+    {
+     "dish": "Mediterranean Bowl",
+     "hall": "South",
+     "score": 5,
+     "comment": "Great mix of grains, veggies, and hummus. The lemon dressing is great.",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Greek Chicken Breast",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Mujaddara (Rice & Lentils)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Caramelized onions on top are so good. Comfort food.",
+     "date": "2026-09-19"
+    },
+    {
+     "dish": "Gyro Bowl",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Chicken Alfredo",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Mediterranean Grilled Tofu",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Chix Harissa Grilled",
+     "hall": "South",
+     "score": 3,
+     "comment": "Flavor was good but a bit spicier than I like.",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Mediterranean Salad",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Gyro Beef & Lamb Slices",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Beef Vindaloo",
+     "hall": "North",
+     "score": 2,
+     "comment": "Way too hot for me.",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Pita Bread",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Soft and warm.",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Tabbouleh",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Creamy Hummus with Tahini",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Super smooth, good tahini flavor.",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Tikka Masala Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "Creamy and mild, really flavorful.",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Lamb with Chimichurri",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Roasted Greek Potatoes",
+     "hall": "North",
+     "score": 4,
+     "comment": "Lemony with crispy edges.",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Vegetable Mediterranean Grilled",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Chicken Shawarma",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Well spiced and juicy, the garlic sauce makes it.",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Peri Peri Grilled Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Hummus Kalamata Olive",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Crispy Falafel Pita",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "username": "intl_stirfry_sam",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "American"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [
+     "Shellfish"
+    ],
+    "meal_priorities": [
+     "protein",
+     "convenience",
+     "taste"
+    ],
+    "other_preferences": "Shellfish allergy, so I skip anything with shrimp."
+   },
+   "reviews": [
+    {
+     "dish": "Egg Roll",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "SDH Stir-fry Station",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Orange Chicken",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "SDH Stir-fry Bar",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Pick your own veggies and sauce, cooked fast on high heat. Great every time.",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Velveted Beef for Stirfry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Beef is super tender, they actually velvet it properly.",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Vegetable Egg Roll",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Minced Ginger Garlic",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Sweet & Sour",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Grilled Hot Dog",
+     "hall": "South",
+     "score": 2,
+     "comment": "Just a hot dog.",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Yaki Soba Noodle",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Pasta Stir-Fry Station",
+     "hall": "South",
+     "score": 3,
+     "comment": "Odd mix of pasta and stir fry, but it works okay.",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Solid basic fried rice, a little greasy.",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Mongolian Beef",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Savory, with a good amount of green onion.",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "General Tso Premium",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Arroz Chaufa Rice",
+     "hall": "South",
+     "score": 4,
+     "comment": "Peruvian-style fried rice with soy and ginger, really good.",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Thai Fried Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Spam Fried Rice",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Edamame",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Salty, easy protein.",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Beef Pad See Ew",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Wide noodles with nice char and sweet soy sauce.",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "General Tso Chicken",
+     "hall": "South",
+     "score": 4,
+     "comment": "Crispy and saucy with a little kick.",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Roast Pork Fried Rice",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Rice is a bit crispy and the pork has good flavor.",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Orange Ginger",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Make Your Own Pasta Stir Fry",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "username": "intl_veggie_spice_priya",
+   "survey": {
+    "favorite_cuisines": [
+     "Indian",
+     "Mediterranean",
+     "Mexican"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [
+     "vegetarian"
+    ],
+    "allergies": [],
+    "meal_priorities": [
+     "vegetables",
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Vegetarian. Love spicy chickpea and lentil dishes."
+   },
+   "reviews": [
+    {
+     "dish": "Chana Masala",
+     "hall": "South",
+     "score": 5,
+     "comment": "Hearty chickpeas with real spice. Best veg dish on campus.",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Black Bean & Sweet Potato Burrito",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Fried Vegetable Spring Roll",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-03"
+    },
+    {
+     "dish": "Vegetarian Macaroni Pasta Salad",
+     "hall": "North",
+     "score": 2,
+     "comment": "Bland and mostly mayo.",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Naan",
+     "hall": "South",
+     "score": 4,
+     "comment": "Soft and buttery.",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 3,
+     "comment": "Kind of dry, needs a sauce.",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Mujaddara (Rice & Lentils)",
+     "hall": "South",
+     "score": 4,
+     "comment": "Lentils and caramelized onion, simple but great.",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Creamy Hummus with Tahini",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Cilantro Chutney",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Vegan Kimchi",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Quinoa",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Aloo Gobi (potatoes & cauliflower)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Thai Vegan Broth",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Serrano Chili Peppers",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fine for breakfast, needs hot sauce.",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Vegetable Samosas",
+     "hall": "South",
+     "score": 5,
+     "comment": "Crispy shell, spiced potato filling, great with the chutney.",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Raita Kachumbar",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Crispy Tofu",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Buffalo Cauliflower Wings",
+     "hall": "South",
+     "score": 4,
+     "comment": "Good heat, cauliflower stays crispy.",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Papas Bravas (Spicy Potato)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy potatoes and the sauce has a nice kick.",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Vegetarian Refried Beans",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Gochujang Mushrooms",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Thai Vegetable Curry",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Coconut curry with lots of veggies, wish it were spicier.",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Phoenix Bean Tofu",
+     "hall": "North",
+     "score": 4,
+     "comment": "Silky tofu, savory sauce, I add serrano peppers on top.",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "username": "intl_pho_noodle_theo",
+   "survey": {
+    "favorite_cuisines": [
+     "Chinese",
+     "Mediterranean"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Big noodle soup fan. Bold flavors, but keep the spice low."
+   },
+   "reviews": [
+    {
+     "dish": "Ramen Noodles",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Charred-Aromatic Pho Broth",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Banh Pho Rice Noodles",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Curry Broth",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Mild Chili Crisp",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Just the right amount of heat for me, lots of flavor.",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Green Curry Chicken",
+     "hall": "North",
+     "score": 3,
+     "comment": "Nice flavor but a little too spicy for me.",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Serrano Chili Peppers",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Miso Ginger Chicken Soup",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Thai Spring Roll",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Chicken Noodle Soup",
+     "hall": "North",
+     "score": 3,
+     "comment": "Fine but bland compared to the pho.",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Coconut Curry Tilapia",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Beef Pad See Ew",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Ramen Bar",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Love building my own bowl.",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Soft Boiled Ramen Egg",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Thai Vegan Broth",
+     "hall": "North",
+     "score": 4,
+     "comment": "Coconut and lemongrass, mild and fragrant.",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Yaki Soba Noodle",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Chicken Massaman Curry",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Mild and rich, the potatoes soak up the sauce.",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Pho Bowl",
+     "hall": "North",
+     "score": 5,
+     "comment": "Broth is aromatic with star anise, add lime and basil. So good.",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Baby Bok Choy",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Sweet & Sour Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "North",
+     "score": 2,
+     "comment": "Too hot, couldn't finish my bowl.",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 3,
+     "comment": "",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "intl_latin_flavors_ana",
+   "survey": {
+    "favorite_cuisines": [
+     "Mexican",
+     "Mediterranean"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein",
+     "variety"
+    ],
+    "other_preferences": "Love Latin American food beyond tacos, like Venezuelan and Peruvian dishes."
+   },
+   "reviews": [
+    {
+     "dish": "Tacos Quesabirria",
+     "hall": "North",
+     "score": 5,
+     "comment": "Cheesy and crispy, the consomme is perfect.",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Arroz con Gandules",
+     "hall": "South",
+     "score": 4,
+     "comment": "Pigeon peas and good seasoning, rice slightly dry.",
+     "date": "2026-09-03"
+    },
+    {
+     "dish": "Salsa Mango",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Chicken Tortilla Soup",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Arroz Chaufa Rice",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Queso Rico Chihuahua Cheese",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Al Pastor Torta",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Beef Pot Roast",
+     "hall": "North",
+     "score": 3,
+     "comment": "Okay but needed more seasoning.",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Sweet Fried Plantains",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Pollo A La Brasa",
+     "hall": "South",
+     "score": 5,
+     "comment": "Juicy chicken with crispy skin, nicely seasoned.",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Birria",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Rich consomme, great for dipping.",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Chimichurri",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Bright and garlicky, I put it on the grilled meats.",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Adobo Beef Tri-Tip",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Danny's Texas Chili",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Salsa De Ajo",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Hand Breaded Chicken Tenders",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Dominican Pollo Guisado",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Stewed chicken with good sofrito flavor.",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Carne Mechada (Venezuelan Shrd Beef)",
+     "hall": "North",
+     "score": 5,
+     "comment": "Tender shredded beef with peppers, reminds me of arepas at home.",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Caraotas Negras (Black Beans)",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Tostones Queso Fresco",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Tostones (Twice-Fried Green Plantains)",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy and salty, great with the garlic sauce.",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Andes Adobo Bowl",
+     "hall": "North",
+     "score": 4,
+     "comment": "Tangy adobo, good with rice.",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Arroz con Pollo Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Lamb with Chimichurri",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Carne Asada Fajita",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-20"
+    }
+   ]
+  },
+  {
+   "username": "intl_heat_seeker_dev",
+   "survey": {
+    "favorite_cuisines": [
+     "Indian",
+     "Mexican",
+     "Chinese",
+     "American"
+    ],
+    "spice_preference": "hot",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "The spicier the better. Always looking for real heat."
+   },
+   "reviews": [
+    {
+     "dish": "Kashmiri Chicken Curry",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Serrano Chili Peppers",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Raw serranos on everything. Good heat.",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Fresh Jalapeno Peppers",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Pan-Seared Zucchini with Spicy Honey",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Danny's Texas Chili",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Jerk Chicken Drumsticks",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Spicy Chili Crisp",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Sauce Wing Spicy Peach",
+     "hall": "South",
+     "score": 4,
+     "comment": "Sweet then hot, nice balance.",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Cajun Pork Chops",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-02"
+    },
+    {
+     "dish": "Spicy 6 Alarm Burger",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Actually brought the heat. Only burger I'd go back for.",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "South",
+     "score": 2,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Burger Jalapeno Popper",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Chicken Alfredo",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "Heavy and bland.",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Stir-fried Szechuan Rice",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Spicy Chicken Breast",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Called spicy but barely any heat.",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Spicy Sausage Patty Cooked",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Sriracha Mayonnaise",
+     "hall": "South",
+     "score": 3,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Buffalo Chicken Pizza",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Carlos' Jambalaya",
+     "hall": "South",
+     "score": 4,
+     "comment": "Good smoky sausage, decent heat.",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Spicy Sesame Chicken",
+     "hall": "North",
+     "score": 4,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Spicy Korean Chicken Wings",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Jerk Chicken",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Smoky and spicy, good char.",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Papas Bravas (Spicy Potato)",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Hot Cajun Sausage Andouille",
+     "hall": "South",
+     "score": 4,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Roja Salsa Molcajete",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Smoky and hot.",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Mild Chili Crisp",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Not enough kick.",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Sriracha",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Beef Vindaloo",
+     "hall": "North",
+     "score": 5,
+     "comment": "Hottest thing I've had in the dining hall. Loved it.",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "cozy_pizza_pat",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Italian"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "convenience",
+     "taste"
+    ],
+    "other_preferences": "Usually grab pizza between classes, no time for long lines"
+   },
+   "reviews": [
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Reliable every time, cheese pull was great tonight",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Pepperoni Pizza",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "Crispy cupped pepperoni, my go-to slice",
+     "date": "2026-11-01"
+    },
+    {
+     "dish": "Sausage Pizza",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Good amount of sausage, crust a little floppy",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "BBQ Chicken Pizza",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Buffalo Chicken Pizza",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "A bit too spicy for me but the crust was good",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Margherita Pizza",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Hot Honey Pepperoni Pizza",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Sweet and a little kick, surprisingly good",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Philly Cheesesteak Pizza",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-20"
+    },
+    {
+     "dish": "Breakfast Pizza",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Eggs and bacon on pizza, great quick breakfast",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Meatball Pizza",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Loaded with meatballs, filling slice",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Pepperoni & Cheese French Bread Pizza",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Chicken Bacon Ranch Pizza",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Prosciutto Pizza",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Smoked Salmon Pizza",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "Fish on pizza is not for me",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "White Clam Pizza",
+     "hall": "North",
+     "score": 1.0,
+     "comment": "Tried it once, never again",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Garlic Knots",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Grab a couple with my slice, buttery",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Garlic Parmesan Breadsticks",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Fine side, kind of lukewarm by the time I sat down",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Kimchi Fried Rice",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Tikka Masala Chicken",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Line was short but not really my thing",
+     "date": "2026-10-23"
+    }
+   ]
+  },
+  {
+   "username": "cozy_sweettooth_sam",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Always save room for dessert"
+   },
+   "reviews": [
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Gooey in the middle when they are fresh out",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Fresh Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Still warm, best cookie on campus",
+     "date": "2026-09-03"
+    },
+    {
+     "dish": "M&M Cookie",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Triple Chocolate Cookie",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "White Chocolate Cranberry Cookie",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Sugar Cookie",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Soft but a bit plain without frosting",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Lemon Cookie",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "Fine but I wanted more chocolate",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Fruit Cookie",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Tasted kind of dry and crumbly",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Fresh Cinnamon Rolls",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Tons of icing, worth waking up early",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Red Velvet Pancakes",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Oreo Pancake",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Basically dessert for breakfast, no complaints",
+     "date": "2026-10-18"
+    },
+    {
+     "dish": "Buttermilk Pancakes",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-17"
+    },
+    {
+     "dish": "French Toast Sticks",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Dunk in syrup, crispy edges",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Cinnamon Swirl French Toast",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Brooklyn Blackout Cake",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "Super rich chocolate, had two pieces",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Red Velvet Cheesecake",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Mini Tres Leches Cake",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Dulce de Leche Tres Leche Cake",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Homemade Carrot Cake w/ Cream Cheese",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "The cream cheese frosting carries it",
+     "date": "2026-11-25"
+    },
+    {
+     "dish": "Iced Cinnamon Breadsticks",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Banoffee Pie",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Carmelita Bar",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Caramel and oats, so good, need these more often",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Apple Crisp",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-21"
+    },
+    {
+     "dish": "Vegan Chocolate Mousse",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-09-10"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Mushy and bland, skipped the rest",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Quinoa & Lentil Salad",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "Ate it to feel healthy, did not enjoy",
+     "date": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "username": "cozy_plainplate_pj",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "none",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Picky eater, no spicy food and nothing too unfamiliar"
+   },
+   "reviews": [
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Simple and perfect, nice golden bread",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Grilled Cheese on White",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Exactly like home, creamy and cheesy",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Plain with butter, nothing fancy needed",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Plain Bagels",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Smooth, no weird chunks, just how I like them",
+     "date": "2026-11-23"
+    },
+    {
+     "dish": "Chicken Noodle Soup",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Comforting and mild, good portion",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-17"
+    },
+    {
+     "dish": "Buttermilk Pancakes",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-19"
+    },
+    {
+     "dish": "Butter Chicken",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Too many spices going on for me",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Lamb Curry",
+     "hall": "South",
+     "score": 1.0,
+     "comment": "Not for me at all, too strong",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Kimchi Fried Rice",
+     "hall": "North",
+     "score": 1.0,
+     "comment": "Way too sour and spicy",
+     "date": "2026-09-06"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Spicy Sesame Chicken",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Spicy 6 Alarm Burger",
+     "hall": "South",
+     "score": 0.5,
+     "comment": "Could not finish one bite, mouth on fire",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Tacos Al Pastor",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Pineapple and spices were too much for me",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Hummus Red Pepper",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "",
+     "date": "2026-09-24"
+    }
+   ]
+  },
+  {
+   "username": "cozy_gf_gabe",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Mexican"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [
+     "gluten-free"
+    ],
+    "allergies": [
+     "Wheat"
+    ],
+    "meal_priorities": [
+     "protein",
+     "taste"
+    ],
+    "other_preferences": "Celiac, only eat things with no wheat or gluten"
+   },
+   "reviews": [
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Safe option and actually juicy today",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-30"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy, they nailed it this morning",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Garlic Mashed Potatoes",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Lots of garlic, really creamy",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Hash Browns",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Crispy outside, glad these are gluten free",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Home Fries",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Smash Beef Patty",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Lettuce wrap style, patty was well seasoned",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Beef Pot Roast",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Fall apart tender, big portion",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Steamed Brown Rice",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Roasted Greek Potatoes",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Red Skin Herb Roasted Potatoes",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Sliced Smoked Turkey",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Pulled Pork",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Smoky and tender, I skip the bun",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Chicken Sausage Link",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Baked Sweet Potato",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Maple Sweet Potatoes",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Sweet and buttery, tastes like a holiday side",
+     "date": "2026-09-28"
+    },
+    {
+     "dish": "Tostones (Twice-Fried Green Plantains)",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Vegan Chocolate Mousse",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Rare dessert I can actually eat",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Vegan Coconut Mousse",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-19"
+    },
+    {
+     "dish": "Vegan Matcha Chia Pudding",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "Texture was strange, tasted like grass",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Fried Egg",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "username": "cozy_dairyfree_dani",
+   "survey": {
+    "favorite_cuisines": [
+     "American",
+     "Chinese"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [
+     "dairy-free"
+    ],
+    "allergies": [
+     "Dairy"
+    ],
+    "meal_priorities": [
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Lactose intolerant, skip anything with cheese or cream"
+   },
+   "reviews": [
+    {
+     "dish": "Smash Beef Patty",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy and salty, my default side",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Fried Tater Tots",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy little tots, perfect with ketchup",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Hash Browns",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-10"
+    },
+    {
+     "dish": "Grilled Hot Dog",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "Quick option at the grill, nothing special",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Decent when it is not dried out",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Plant Based Mozzarella",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Does not really melt, but nice to have",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Plant Based Meatball",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Plant Based Breaded Chick'n Tender",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Crunchy breading, I would get again",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Organic Malibu Vegan Gardenburger",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "Vegan Chocolate Mousse",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Finally a chocolate dessert I can have",
+     "date": "2026-11-06"
+    },
+    {
+     "dish": "Vegan Coconut Mousse",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Fried Rice",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Good mix of egg and veggies, slightly greasy",
+     "date": "2026-11-18"
+    },
+    {
+     "dish": "Orange Chicken",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Sticky sweet sauce, crispy chicken",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Sweet & Sour Chicken",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Long Grain Rice",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Yuca Fries",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "Crunchy outside, soft inside, nice change from fries",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Tostones (Twice-Fried Green Plantains)",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Egg Roll",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Hard Boiled Egg",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "username": "cozy_tender_toby",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "Fried chicken whenever possible"
+   },
+   "reviews": [
+    {
+     "dish": "Hand Breaded Chicken Tenders",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Crunchy breading, juicy inside, worth the line",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Fried Buttermilk Chicken",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "Best fried chicken I have had in the dining hall",
+     "date": "2026-09-04"
+    },
+    {
+     "dish": "Chicken Patty Sandwich",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-02"
+    },
+    {
+     "dish": "Chicken Biscuit Slider",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-13"
+    },
+    {
+     "dish": "Fried Chicken Tender Fritters",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-06"
+    },
+    {
+     "dish": "Homestyle Breaded Chicken Breast Fritter",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Breaded Chicken Patty",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Breading was a little soggy today",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Garden Herb Grilled Chicken",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-10-31"
+    },
+    {
+     "dish": "Jumbo Chicken Wing",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Big wings, wish they had ranch out",
+     "date": "2026-10-28"
+    },
+    {
+     "dish": "Station Chix Wing Traditional",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Spicy Korean Chicken Wings",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "Too hot for me, stick with the plain ones",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Orange Chicken",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Fried Tater Tots",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Steakhouse Fries",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Thick cut with crispy edges, great with tenders",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Good side with the fried chicken",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Buttered Biscuit",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Chicken Bacon Ranch Pizza",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-27"
+    },
+    {
+     "dish": "Jerk Chicken",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Too much spice for me",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Tikka Masala Chicken",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "Fine I guess, but missing the chicken",
+     "date": "2026-10-21"
+    }
+   ]
+  },
+  {
+   "username": "cozy_brunch_bella",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "variety"
+    ],
+    "other_preferences": "Breakfast food any time of day"
+   },
+   "reviews": [
+    {
+     "dish": "Scrambled Eggs",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Fluffy today, not watery for once",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Crispy strips, grabbed way too many",
+     "date": "2026-09-25"
+    },
+    {
+     "dish": "Buttermilk Pancakes",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Deluxe Blueberry Pancakes",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "Loaded with blueberries, wish they had these more",
+     "date": "2026-10-23"
+    },
+    {
+     "dish": "French Toast Sticks",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Brioche French Toast",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Thick and soft, soaked up the syrup",
+     "date": "2026-09-26"
+    },
+    {
+     "dish": "Apple Cinnamon French Toast",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-11"
+    },
+    {
+     "dish": "Hash Browns",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Cheesy Hash Browns",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Cheese makes everything better, crispy bits too",
+     "date": "2026-09-30"
+    },
+    {
+     "dish": "Hash Brown Patty",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Housemade Biscuits",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-20"
+    },
+    {
+     "dish": "Egg, Sausage & Cheese Biscuit",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Bacon Croissant Breakfast Sandwich",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Flaky croissant, great grab and go",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Eggs Benedict",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "Hollandaise was a little thick",
+     "date": "2026-11-21"
+    },
+    {
+     "dish": "Egg & Bacon Quesadilla",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-16"
+    },
+    {
+     "dish": "Breakfast Pizza",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Maple Sausage Links",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-14"
+    },
+    {
+     "dish": "Plain Bagels",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Cream Cheese",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-19"
+    },
+    {
+     "dish": "Oatmeal",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-10-04"
+    },
+    {
+     "dish": "Fresh Cinnamon Rolls",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-16"
+    },
+    {
+     "dish": "Corn Sweet Griddle Cakes",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Tofu Denver Scramble",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Tried it, prefer real eggs",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Breakfast Chorizo Sausage Patty",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "A little too spicy for breakfast",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Shakshouka 3 Bean w/Poached Egg",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "username": "cozy_mac_marco",
+   "survey": {
+    "favorite_cuisines": [
+     "Italian",
+     "American"
+    ],
+    "spice_preference": "mild",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "convenience"
+    ],
+    "other_preferences": "Carbs and cheese, the creamier the better"
+   },
+   "reviews": [
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Super creamy, crunchy top bits",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Creamy Baked Mac & Cheese",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Baked Creamy Four Cheese Pasta",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-11-07"
+    },
+    {
+     "dish": "Chicken Alfredo",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Rich sauce and a generous amount of chicken",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Alfredo",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Vodka Sauce Pasta",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Creamy pink sauce, really good tonight",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Penne Pasta",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Bolognese Pasta",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Hearty meat sauce, good portion",
+     "date": "2026-11-25"
+    },
+    {
+     "dish": "Pasta Carbonara",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Cavatappi Pasta",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "Elbow Macaroni",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-09-02"
+    },
+    {
+     "dish": "Vegetarian Lasagna Rolls",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-04"
+    },
+    {
+     "dish": "Grilled Chicken Parmigiana",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Eggplant Parmesan",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "Bit soggy but the cheese was good",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Garlic Knots",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-09-29"
+    },
+    {
+     "dish": "Cheesy Garlic Bread",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "So much cheese, could eat a whole plate",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Garlic Parmesan Breadsticks",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-25"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-29"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-09"
+    },
+    {
+     "dish": "Pesto",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "Too oily for me, prefer red sauce",
+     "date": "2026-09-03"
+    },
+    {
+     "dish": "Gonzalo's Cajun Pasta",
+     "hall": "South",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-10-03"
+    },
+    {
+     "dish": "Pasta Alla Norma",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Make Your Own Pasta Stir Fry",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "Line moves slow, long wait at dinner",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Fried Breaded Mozzarella Cheese Sticks",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy and stretchy, need marinara though",
+     "date": "2026-11-11"
+    },
+    {
+     "dish": "Potato n'Cheese Pierogi",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-18"
+    },
+    {
+     "dish": "Steamed Broccoli",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "username": "cozy_grill_greg",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "medium",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "convenience",
+     "protein"
+    ],
+    "other_preferences": "Grill station regular, quick in and out"
+   },
+   "reviews": [
+    {
+     "dish": "Smash Burger",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Crispy edges on the patty, quick line",
+     "date": "2026-11-25"
+    },
+    {
+     "dish": "Smash Beef Patty",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-08"
+    },
+    {
+     "dish": "Grilled Hot Dog",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-09"
+    },
+    {
+     "dish": "All American Double Burger",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Two patties, actually filled me up",
+     "date": "2026-11-15"
+    },
+    {
+     "dish": "Malibu Burger",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-13"
+    },
+    {
+     "dish": "Mushroom & Swiss Burger",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-08"
+    },
+    {
+     "dish": "Rodeo Burger",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Onion ring and BBQ sauce on it, solid",
+     "date": "2026-10-01"
+    },
+    {
+     "dish": "Cowboy Burger",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Burger Jalapeno Popper",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Nice heat from the jalapenos, not overwhelming",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Pimento Burger",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Picnic Cheeseburger",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-03"
+    },
+    {
+     "dish": "Spicy 6 Alarm Burger",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "Pretty hot, bun got soggy",
+     "date": "2026-10-22"
+    },
+    {
+     "dish": "French Fries",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "Soggy today, usually crispier than this",
+     "date": "2026-10-09"
+    },
+    {
+     "dish": "Beer Battered Fries",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Crunchy batter, better than the regular fries",
+     "date": "2026-09-08"
+    },
+    {
+     "dish": "Fried Tater Tots",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-12"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-10-07"
+    },
+    {
+     "dish": "Philly Cheesesteak",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-07"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-10"
+    },
+    {
+     "dish": "Cheese Pizza",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Pepperoni Pizza",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-10-14"
+    },
+    {
+     "dish": "Bacon",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Black Bean Veggie Burger",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "Fell apart on the bun",
+     "date": "2026-10-05"
+    },
+    {
+     "dish": "Falafel",
+     "hall": "North",
+     "score": 2.5,
+     "comment": "",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "username": "cozy_homestyle_hank",
+   "survey": {
+    "favorite_cuisines": [
+     "American"
+    ],
+    "spice_preference": "none",
+    "dietary_restrictions": [],
+    "allergies": [],
+    "meal_priorities": [
+     "taste",
+     "protein"
+    ],
+    "other_preferences": "Like home cooking, not into curries or anything spicy"
+   },
+   "reviews": [
+    {
+     "dish": "Mashed Potatoes",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Buttery, gravy on top is perfect",
+     "date": "2026-10-15"
+    },
+    {
+     "dish": "Glazed Meatloaf",
+     "hall": "South",
+     "score": 4.5,
+     "comment": "Tastes like Sunday dinner back home",
+     "date": "2026-11-17"
+    },
+    {
+     "dish": "Beef Pot Roast",
+     "hall": "North",
+     "score": 5.0,
+     "comment": "Tender with carrots and potatoes, huge portion",
+     "date": "2026-09-13"
+    },
+    {
+     "dish": "Smothered Pork Chop",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "Gravy was good, chop a bit dry",
+     "date": "2026-09-01"
+    },
+    {
+     "dish": "Chicken Noodle Soup",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Good on a cold day, lots of noodles",
+     "date": "2026-09-22"
+    },
+    {
+     "dish": "Tomato Bisque Soup",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-23"
+    },
+    {
+     "dish": "Signature Grilled Cheese",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-27"
+    },
+    {
+     "dish": "Buttered Biscuit",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-15"
+    },
+    {
+     "dish": "Cornbread Muffins",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "Sweet and moist, great with butter",
+     "date": "2026-11-22"
+    },
+    {
+     "dish": "Macaroni and Cheese Classic",
+     "hall": "South",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-09-24"
+    },
+    {
+     "dish": "Scalloped Potatoes",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-12"
+    },
+    {
+     "dish": "Brown Sugar Glazed Ham",
+     "hall": "North",
+     "score": 4.0,
+     "comment": "",
+     "date": "2026-11-16"
+    },
+    {
+     "dish": "Garlic & Herb Roasted Turkey Breast",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-14"
+    },
+    {
+     "dish": "Fresh Green Beans with Bacon",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-05"
+    },
+    {
+     "dish": "Grandma Ruth's Sweet Potato Casserole",
+     "hall": "South",
+     "score": 5.0,
+     "comment": "Marshmallow topping, best side all semester",
+     "date": "2026-10-11"
+    },
+    {
+     "dish": "Apple Crisp",
+     "hall": "North",
+     "score": 4.5,
+     "comment": "",
+     "date": "2026-10-26"
+    },
+    {
+     "dish": "Chocolate Chunk Cookie",
+     "hall": "South",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-09-05"
+    },
+    {
+     "dish": "Fried Chicken Patty",
+     "hall": "North",
+     "score": 3.5,
+     "comment": "",
+     "date": "2026-11-24"
+    },
+    {
+     "dish": "Baked Potato",
+     "hall": "North",
+     "score": 3.0,
+     "comment": "",
+     "date": "2026-11-19"
+    },
+    {
+     "dish": "Butter Chicken",
+     "hall": "South",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-10-24"
+    },
+    {
+     "dish": "Kashmiri Chicken Curry",
+     "hall": "North",
+     "score": 1.5,
+     "comment": "Too spicy, could not eat much",
+     "date": "2026-09-21"
+    },
+    {
+     "dish": "Beef Vindaloo",
+     "hall": "South",
+     "score": 1.0,
+     "comment": "Way too spicy for me",
+     "date": "2026-11-20"
+    },
+    {
+     "dish": "Drunken Noodles with Chicken",
+     "hall": "North",
+     "score": 2.0,
+     "comment": "",
+     "date": "2026-09-12"
+    },
+    {
+     "dish": "Spicy Chicken Breast",
+     "hall": "South",
+     "score": 1.5,
+     "comment": "",
+     "date": "2026-11-07"
+    }
+   ]
+  }
+ ]
+}

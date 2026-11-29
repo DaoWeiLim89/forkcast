@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Forkcast</title>
-    <script type="module" crossorigin src="/cse30246/forkcast/app/assets/index-DcRGH-v6.js"></script>
-    <link rel="stylesheet" crossorigin href="/cse30246/forkcast/app/assets/index-BdRj6_kh.css">
+    <script type="module" crossorigin src="/cse30246/forkcast/app/assets/index-C1BX23mj.js"></script>
+    <link rel="stylesheet" crossorigin href="/cse30246/forkcast/app/assets/index-zHSiQAmz.css">
   </head>
   <body>
     <header class="site-header">
@@ -26,6 +26,8 @@
       <a href="/reviews">Ratings &amp; comments</a>
       <a href="/suggestions">Suggestions</a>
       <a href="/recommendations">Recommendations</a>
+      <a href="/plates">Plates</a>
+      <a href="/activity">My activity</a>
     </nav>
     <p id="global-message" class="notice" role="status" hidden></p>
     <noscript><p>Enable JavaScript to use account forms and navigate this app.</p></noscript>
@@ -37,7 +39,12 @@
           <article><h2>Dining hall menus</h2><p>Explore meals at North and South Dining Hall.</p><a href="/menus">View menus</a></article>
           <article><h2>Your preferences</h2><p>Tell us about dietary restrictions and cuisines you enjoy.</p><button type="button" data-open-survey>Edit dining preferences</button></article>
           <article><h2>Dish reviews</h2><p>Rate a meal or leave a comment for other students.</p><a href="/reviews">View ratings &amp; comments</a></article>
+          <article><h2>Plates</h2><p>Post what you ate, see its nutrition, and find out when you can eat it again.</p><a href="/plates">View plates</a></article>
         </div>
+        <section id="watchlist-section" hidden>
+          <h2>Your plates: when they're back</h2>
+          <ul id="watchlist" class="watchlist" aria-live="polite"></ul>
+        </section>
       </section>
 
       <section data-page="/sign-in" hidden>
@@ -93,6 +100,47 @@
       </section>
       <section data-page="/recommendations" hidden>
         <h1>Recommended for you</h1><p id="survey-prompt" hidden><button type="button" class="text-button" data-open-survey>Fill out the preference survey</button> to help us know what you like</p><div id="recommendations-list" aria-live="polite"></div>
+      </section>
+
+      <section data-page="/plates" hidden>
+        <h1>Plates</h1>
+        <p>A plate is what you took at one meal. Post yours to see its nutrition and to find out when you can eat it again.</p>
+        <details id="plate-builder" class="plate-builder">
+          <summary>Post a plate</summary>
+          <form id="plate-form">
+            <div class="filters">
+              <div><label for="plate-hall">Dining hall</label><select id="plate-hall" disabled></select></div>
+              <div><label for="plate-date">Date</label><input id="plate-date" type="date" required /></div>
+              <div><label for="plate-meal">Meal</label><select id="plate-meal"></select></div>
+            </div>
+            <label for="plate-photo">Photo (optional)</label>
+            <input id="plate-photo" type="file" accept="image/jpeg,image/png,image/webp" />
+            <p><button type="button" id="plate-analyze" hidden>Fill in dishes from photo</button></p>
+            <p class="muted">Choose what you took and how many servings. Totals use the dining hall’s nutrition data.</p>
+            <div id="plate-dishes" class="stations"></div>
+            <p id="plate-totals" class="plate-totals" aria-live="polite"></p>
+            <label for="plate-caption">Caption</label><input id="plate-caption" maxlength="500" placeholder="How was it?" />
+            <label for="plate-rating">Rate this meal</label>
+            <select id="plate-rating"><option value="">No rating</option><option>5</option><option>4.5</option><option>4</option><option>3.5</option><option>3</option><option>2.5</option><option>2</option><option>1.5</option><option>1</option><option>0.5</option></select>
+            <label class="choice"><input type="checkbox" id="plate-public" checked /> Show this plate to other students</label>
+            <button type="submit">Post plate</button>
+            <p id="plate-status" role="status"></p>
+          </form>
+        </details>
+        <div class="meal-tabs plate-tabs" role="group" aria-label="Which plates">
+          <button type="button" data-plate-tab="recent" aria-pressed="true">Recent</button>
+          <button type="button" data-plate-tab="popular" aria-pressed="false">Most saved</button>
+          <button type="button" data-plate-tab="mine" aria-pressed="false">My plates</button>
+          <button type="button" data-plate-tab="saved" aria-pressed="false">Saved</button>
+        </div>
+        <p id="plate-filter" class="muted" hidden>Showing plates with one dish. <a href="/plates">Show all plates</a></p>
+        <div id="plate-feed" aria-live="polite"></div>
+        <div class="pagination"><button type="button" id="plates-prev">Previous</button><button type="button" id="plates-next">Next</button></div>
+      </section>
+      <section data-page="/activity" hidden>
+        <h1>My activity</h1>
+        <h2>My ratings</h2><ul id="activity-reviews" class="watchlist"></ul>
+        <h2>My plates</h2><div id="activity-plates"></div>
       </section>
 
       <section data-page="/not-found" hidden><h1>Page not found</h1><a href="/">Return home</a></section>

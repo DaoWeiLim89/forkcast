@@ -591,6 +591,36 @@
       </li>
     </ul>
 
+    <h4>As built</h4>
+    <ul>
+      <li>
+        <strong>Signals.</strong> Each dish gets a predicted star rating that blends (1) its
+        average rating adjusted by the student's survey, (2) correlations with dishes the student
+        rated, and (3) students whose past ratings resemble theirs (nearest neighbors rather than
+        clustering). The more a student rates, the more weight their own ratings get:
+        ratings ÷ (ratings + 5). Allergies and diets remain hard filters.
+      </li>
+      <li>
+        <strong>Stored, incrementally updated correlations.</strong> For each pair of dishes we
+        store running sums (count, sums, sums of squares and products). Correlation is computed
+        from them when read, so a new, changed, or deleted rating only adds or subtracts that one
+        student's contribution. Pairs with fewer than 3 shared raters are ignored and small
+        samples are shrunk toward zero.
+      </li>
+      <li>
+        <strong>Older and simulated reviews fade.</strong> A review's weight halves every 60 days,
+        and our simulated demo reviews start at half weight, so real reviews gradually replace
+        them. Because correlation depends only on weight ratios, this needs no periodic rewrite.
+      </li>
+      <li>
+        <strong>Evaluation.</strong> We hide 20% of ratings and measure prediction error and
+        whether hidden liked dishes rank in the top 10. On simulated students, the blend beats the
+        dish-average and student-average baselines on error (0.76 vs 0.83 stars). It ranks liked dishes
+        slightly better than popularity (34% vs 31% in the top 10 of 100). These numbers come
+        from simulated data and will be re-measured with real ratings.
+      </li>
+    </ul>
+
     <h4>Why it is worth having</h4>
     <p>
       Recommendations are what make rating worth the effort. Without them, a student rates a
@@ -602,64 +632,109 @@
   </div>
 
   <div class="card">
-    <h3>Advanced Function 2: Comment Sections for Meals and Individual Dishes</h3>
+    <h3>Advanced Function 2: Plates (what you ate, its nutrition, and when you can eat it again)</h3>
     <p class="lede">
-      Comment sections for the overall meal review and for individual dish reviews, with
-      threaded replies, Giphy integration, and media upload.
+      Following Professor Weninger's feedback on our original comment-section idea, the second
+      advanced function is a plate system. A plate is the set of dishes one student took at one
+      meal (one dining hall, date, and meal period), with servings, an optional photo, caption,
+      and meal rating.
     </p>
 
     <p>
-      <strong>What it does.</strong> Every dish and every meal period has a comment section.
-      Students can reply to each other in nested threads, and comments can carry an uploaded
-      photo of what they were actually served or a GIF from Giphy, which makes it easy for
-      students to creatively express their opinions.
+      <strong>What it does.</strong> Students post their plate by picking dishes from that meal's
+      menu (or by uploading a photo and letting the app suggest which menu dishes are on it).
+      The plate's nutrition is totaled from the dining hall's own data. Other students can browse
+      and save plates. For any plate, Forkcast answers <em>"when can I eat this again?"</em>: the
+      exact upcoming meals if it is on a published menu, and otherwise a forecast from menu
+      history. Saved plates appear on the home page with their next date, which delivers the
+      "tell me when my favorites return" idea from our proposal.
     </p>
 
     <h4>How it works</h4>
     <ul>
       <li>
-        <strong>Threaded data model.</strong> Comments are stored with a self-referencing
-        parent reference, and are attachable to either a dish or a meal period. Threads need
-        to be fetched, nested, and paginated without loading an entire discussion tree on
-        every page view.
+        <strong>Data model.</strong> <code>Plate(student, menu, caption, photo, rating, is_public)</code>,
+        <code>PlateItem(plate, dish, servings)</code> with a uniqueness constraint on (plate, dish)
+        and a check that servings are 0.5 to 4 in half steps, and <code>PlateSave(student, plate)</code>
+        with one save per student per plate. Every dish on a plate must appear on that plate's menu.
       </li>
       <li>
-        <strong>Media upload pipeline.</strong> Users upload images which we validate
-        (type, size), resize and thumbnail on the server, store on the filesystem, and
-        reference by URL from the database, keeping binaries out of the database rows.
+        <strong>Plate nutrition in SQL.</strong> Totals are <code>SUM(servings × nutrient)</code>
+        over the plate's items, computed in the query. Dishes without nutrition data are counted
+        and shown, rather than silently treated as zero.
       </li>
       <li>
-        <strong>Third-party integration.</strong> Giphy is integrated through its API, which
-        means handling API keys, rate limits, and the failure case where the upstream service
-        is unavailable or slow.
+        <strong>"When can I eat this again?" as relational division.</strong> A menu can serve a
+        plate only if it contains every dish on the plate. The query joins menus to their items,
+        keeps the plate's dishes, groups by menu, and keeps menus where
+        <code>COUNT(DISTINCT dish) = plate size</code>. Menus missing exactly one dish are shown
+        as near misses. Dishes are matched by a normalized name, because the dining source
+        sometimes issues a new ID for the same recurring dish.
+      </li>
+      <li>
+        <strong>Forecasting beyond published menus.</strong> The dining halls rotate menus on fixed
+        cycles: in our archive, the most common gap between servings of a rotating dish is
+        exactly 14 days, then 7. For each candidate cycle length from 1 to 28 days we ask, "of the
+        past dates this plate was available, how often was it available again exactly that many
+        days later?" The best cycle gives the expected date, and that share is the confidence.
+        Each cycle that passed on published menus without the plate halves the confidence.
+      </li>
+      <li>
+        <strong>Photos and the optional AI assist.</strong> Uploads are validated (type, size,
+        pixel count), rotated using the camera's orientation data, resized, and thumbnailed on the server. They are
+        stored on disk with only their paths in the database. If an API key is configured, a vision
+        model is shown the photo and the list of that meal's dishes and returns which ones it sees
+        and roughly how many servings. It can only choose dishes from that list, the server
+        re-checks every choice, and the student confirms before saving. Nutrition always comes
+        from the dining data, never from the model.
+      </li>
+      <li>
+        <strong>Connection to recommendations.</strong> "Often eaten with" on each dish page comes
+        from a self-join of plate items. Putting a dish on a plate also counts as a weak positive
+        signal in the recommender.
       </li>
     </ul>
 
     <h4>Why it is technically challenging</h4>
-    <p>
-      Each of the three pieces above is a distinct engineering problem: recursive queries,
-      binary file handling, and external API integration. A comment system that merely
-      appends rows is a day's work; one that handles threaded rendering efficiently and
-      media at scale, with a third-party dependency, is several.
-    </p>
+    <ul>
+      <li>
+        <strong>Set-containment queries.</strong> "Menus that contain all of these dishes" is
+        relational division, which SQL does not express directly and which has to stay fast over
+        tens of thousands of menu items.
+      </li>
+      <li>
+        <strong>Aggregates that must not double count.</strong> Combining nutrition sums with save
+        counts and filters on related tables multiplies rows if written as joins, so counts and
+        filters use subqueries.
+      </li>
+      <li>
+        <strong>Forecasting with an honest confidence.</strong> We replay the menu archive: pretend
+        we only know the menus up to some date, forecast the next serving, and compare with what
+        actually happened. For dishes that are not served daily the forecast hits the exact date
+        75% of the time, compared with 60% for "same gap as last time". When it says "high
+        confidence" it is exact 84% of the time.
+      </li>
+      <li>
+        <strong>Files and an external service.</strong> Image validation and storage, plus an
+        optional third-party API with failure handling, without letting either compromise the data.
+      </li>
+    </ul>
 
     <h4>Why it is worth having</h4>
     <p>
-      Star ratings compress an opinion into a number and throw away everything interesting.
-      Comments carry the specifics a student actually needs: that the pasta was cold, that
-      the line was twenty minutes, that the vegan option was surprisingly good. That
-      specificity is exactly what makes the feedback useful to dining staff. Media makes
-      participation low-effort and genuinely fun: a photo of a plate says more than a
-      paragraph, and it lowers the barrier enough that people actually contribute.
+      Students think in meals, not single dishes. A plate captures what someone actually ate and
+      how it came together, gives them its nutrition without manual tracking, and tells them when
+      they can have that meal again. For dining staff, plates show which dishes students combine
+      and how whole meals are rated.
     </p>
   </div>
 
   <h3>4.3 Future Extensions</h3>
   <p>
     Beyond the required scope, we are considering a <strong>"find a dining partner"</strong>
-    feature that matches users with similar taste profiles, a dish-return notification system
-    built on top of favorites, and eventually expanding Forkcast beyond the dining halls to
-    other campus restaurants and beyond campuses.
+    feature that matches users with similar taste profiles, threaded discussion on dishes, and
+    eventually expanding Forkcast beyond the dining halls to other campus restaurants and beyond
+    campuses.
   </p>
 </section>
 

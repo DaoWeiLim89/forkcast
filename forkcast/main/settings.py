@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "dining",
     "feedback",
     "recommendations",
+    "plates",
 ]
 
 MIDDLEWARE = [
@@ -122,6 +123,25 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
+# Uploaded plate photos. Served by Django under /api/media/ so the existing Apache
+# /app/api/ proxy rule also covers them.
+MEDIA_URL = "/api/media/"
+MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", BASE_DIR / "media"))
+
+
+# Recommendation engine: a review's influence halves every HALF_LIFE_DAYS, and seeded
+# synthetic reviews count SYNTHETIC_WEIGHT as much as a real review of the same age.
+# Changing either requires `manage.py rebuild_correlations`.
+RECOMMENDER = {
+    "HALF_LIFE_DAYS": float(os.getenv("RECOMMENDER_HALF_LIFE_DAYS", "60")),
+    "SYNTHETIC_WEIGHT": float(os.getenv("RECOMMENDER_SYNTHETIC_WEIGHT", "0.5")),
+}
+
+# Optional AI plate-photo assist; the feature is hidden when no key is configured.
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+PLATE_PHOTO_MODEL = os.getenv("PLATE_PHOTO_MODEL", "")
+
+
 # Default primary key type.
 # Set before the first migration: changing it afterwards is a painful migration.
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -133,6 +153,8 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
     ],
+    # Only views that opt in are throttled (the paid AI photo assist).
+    "DEFAULT_THROTTLE_RATES": {"photo_assist": os.getenv("PHOTO_ASSIST_RATE", "30/day")},
 }
 
 

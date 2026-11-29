@@ -16,3 +16,18 @@ export async function api(path, method = 'GET', body) {
   }
   return data;
 }
+
+// Multipart version of api() for forms with files (plate photos). The browser sets the
+// multipart boundary, so no Content-Type header is given here.
+export async function apiForm(path, method, formData) {
+  const response = await authFetch(href(`/api/${path}`), {
+    method, credentials: 'include', headers: {'X-CSRFToken': await getCsrfToken()}, body: formData,
+  });
+  const data = response.headers.get('content-type')?.includes('application/json') ? await response.json() : {};
+  if (!response.ok) {
+    const error = new Error(data.detail || Object.entries(data).map(([key, values]) => `${key}: ${Array.isArray(values) ? values.join(' ') : JSON.stringify(values)}`).join('\n') || 'The request failed. Please try again.');
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}

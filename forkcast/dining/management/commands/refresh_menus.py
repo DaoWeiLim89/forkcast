@@ -6,9 +6,10 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from dining.menu_dates import campus_today
-from dining.models import Dish, DiningHall, Menu, MenuItem
+from dining.models import Dish, DiningHall, Menu, MenuItem, RefreshRun
 from dining.nutrislice import collect_menus
 
 
@@ -61,11 +62,18 @@ class Command(BaseCommand):
         end = today + timedelta(days=options['days_ahead'])
         if start > end or (today - start).days > 366:
             raise CommandError('Start date must be within the last year and not after the end of the lookahead window.')
+        run = RefreshRun.objects.create(start_date=start, end_date=end)
+
+        def finish(status, message='', menus=0, items=0):
+            RefreshRun.objects.filter(pk=run.pk).update(status=status, message=message[:2000], menus=menus,
+                                                         items=items, finished_at=timezone.now())
+
         descriptor = os.open(options['lock_file'], os.O_CREAT | os.O_RDWR, 0o600)
         with os.fdopen(descriptor, 'w') as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
+                finish('skipped', 'Another menu refresh was running.')
                 self.stdout.write('Another menu refresh is running; skipped.')
                 return
             try:
@@ -73,9 +81,12 @@ class Command(BaseCommand):
                                                  request_delay=options['request_delay'], progress=self.stdout.write)
                 if options['dry_run']:
                     count = sum(len(snapshot['items']) for snapshot in snapshots)
+                    finish('dry-run', f'{len(foods)} food versions, {len(snapshots)} days', items=count)
                     self.stdout.write(f'Dry run: {len(foods)} food versions, {len(snapshots)} returned days, {count} menu items. Database unchanged.')
                     return
                 menus, items = apply_snapshots(foods, snapshots)
             except Exception as error:
+                finish('failed', str(error))
                 raise CommandError(f'Menu refresh failed; existing menus were preserved: {error}') from error
+            finish('ok', menus=menus, items=items)
             self.stdout.write(self.style.SUCCESS(f'Refreshed {menus} menus and {items} items for {start} through {end}.'))

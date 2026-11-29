@@ -6,7 +6,7 @@ import json
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from dining.models import Dish, Menu, DiningHall, MenuItem
+from dining.models import Dish, Menu, DiningHall, MenuItem, dish_name_key
 
 foods_csv_path = (
     Path(__file__).resolve().parents[4]
@@ -70,6 +70,7 @@ class Command(BaseCommand):
                     "food_version_id", "food_id", "name", "description", "ingredients", "serving_size_unit"
                 )})
                 values.update(
+                    name_key=dish_name_key(row["name"]),
                     diet_and_allergen_labels=[x.strip() for x in row["diet_and_allergen_labels"].split(";") if x.strip()],
                     has_nutrition_info=parse_boolean(row["has_nutrition_info"]),
                     source_food_json=json.loads(row["source_food_json"] or "{}"),
