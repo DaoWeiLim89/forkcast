@@ -1,3 +1,6 @@
+import logging
+from typing import cast
+
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
 from django.http import JsonResponse
@@ -9,9 +12,13 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 from .serializers import SignInSerializer, UserSerializer, SignUpSerializer, SurveySerializer
-from .models import Survey
+from .models import Survey, User
 from django.utils import timezone
+
+
+logger = logging.getLogger(__name__)
 
 
 @csrf_protect
@@ -124,13 +131,31 @@ def sign_up(request):
     serializer = SignUpSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
 
+    validated = cast(dict, serializer.validated_data)
+    email = validated["email"]
+    username = validated["username"]
+
     try:
         with transaction.atomic():
             user = serializer.save()
     except IntegrityError:
+        # The serializer normally catches duplicates. Reaching here with one is a
+        # race with another sign-up, which is safe to report. Any other constraint
+        # failure is our problem, so log it and return a deliberately vague message
+        # rather than exposing database or schema details to the user.
+        normalized_email = User.objects.normalize_email(email)
+        is_duplicate = User.objects.filter(
+            Q(email=normalized_email) | Q(username=username)
+        ).exists()
+        if is_duplicate:
+            return Response(
+                {"message": "An account with these details already exists."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        logger.exception("Unexpected IntegrityError while creating a user account")
         return Response(
-            {"message": "An account with these details already exists."},
-            status=status.HTTP_400_BAD_REQUEST,
+            {"message": "Something went wrong while creating your account. Please try again later."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
 
     return Response(
