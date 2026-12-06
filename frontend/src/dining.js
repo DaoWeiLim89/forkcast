@@ -1,6 +1,9 @@
 import {api} from './api/data.js';
 import {dishAutocomplete} from './autocomplete.js';
 import {href, route} from './base.js';
+import {renderGrid} from '@giphy/js-components';
+import {fetchGifPage, gifMediaUrl} from './giphy.js';
+import {imageSource, mediaMarkup} from './media.js';
 import {formatDate, forecastText} from './plates.js';
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -12,6 +15,7 @@ export function createDining({getUser, requireLogin, report}) {
   let meta = null, metadataPromise = null, meal = 'Dinner', offset = 0, query = '';
   let metadataLoadedAt = 0;
   let menuVersion = 0, searchVersion = 0, detailVersion = 0, pageVersion = 0;
+  let gifGridCleanup = null;
   const modal = $('#dish-dialog');
   $('#close-dish').addEventListener('click', () => { detailVersion++; modal.close(); });
   modal.addEventListener('click', event => {
@@ -113,7 +117,58 @@ export function createDining({getUser, requireLogin, report}) {
   $('#dishes-next').addEventListener('click',()=>{offset+=30;searchDishes();});
 
   function reviewMarkup(review) {
-    return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score} / 5</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.comment)}</p>${review.media_url ? `<a href="${escape(review.media_url)}" target="_blank" rel="noopener noreferrer">View attachment</a>` : ''}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
+    return `<article class="review"><div class="section-heading"><strong>${escape(review.author)}</strong><span>${review.score} / 5</span></div><p><button type="button" class="text-button" data-open-dish="${review.dish}">${escape(review.dish_name)}</button></p><p class="user-text">${escape(review.comment)}</p>${mediaMarkup(review.media_url, `Attachment from ${review.author}`)}${review.is_owner ? `<p><button type="button" data-open-dish="${review.dish}">Edit review</button> <button type="button" data-delete-review="${review.id}">Delete review</button></p>` : ''}</article>`;
+  }
+  function updateMediaPreview(form) {
+    const box = form?.querySelector('[data-media-preview]');
+    if (!box) return;
+    const value = form.querySelector('[name="media_url"]').value.trim();
+    box.innerHTML = imageSource(value) ? mediaMarkup(value, 'Your selected GIF') : '';
+  }
+  function clearGifGrid() {
+    if (gifGridCleanup) gifGridCleanup();
+    gifGridCleanup = null;
+  }
+  function renderGifGrid(box, query) {
+    const status = box.querySelector('[data-gif-status]');
+    const target = box.querySelector('[data-gif-results]');
+    clearGifGrid();
+    target.innerHTML = '';
+    status.textContent = '';
+    const empty = offset => ({data: [], pagination: {total_count: 0, count: 0, offset}, meta: {status: 200, msg: 'OK', response_id: ''}});
+    try {
+      gifGridCleanup = renderGrid({
+        width: target.clientWidth || box.clientWidth || 480,
+        columns: 3,
+        gutter: 6,
+        noLink: true,
+        fetchGifs: async offset => {
+          if (offset > 4999) return empty(offset);
+          try {
+            const result = await fetchGifPage(query, offset);
+            status.textContent = '';
+            return result;
+          } catch (error) {
+            status.textContent = error.status === 503 ? 'GIF search is not configured.'
+              : error.status === 429 ? 'GIF search has hit its hourly limit. Try again later.'
+              : 'GIF search is unavailable right now.';
+            return empty(offset);
+          }
+        },
+        onGifClick: (gif, event) => {
+          event?.preventDefault?.();
+          const url = gifMediaUrl(gif);
+          if (!url) return;
+          const form = box.closest('.review-form');
+          form.querySelector('[name="media_url"]').value = url;
+          updateMediaPreview(form);
+          box.hidden = true;
+          form.querySelector('[data-gif-search]').textContent = 'Change GIF';
+        },
+      }, target);
+    } catch {
+      status.textContent = 'GIF search is unavailable right now.';
+    }
   }
   function scheduleMarkup(dish) {
     const halls = (dish.schedule || []).map(hall => `<li><strong>${escape(hall.hall)}</strong>: ${hall.upcoming.length
@@ -127,6 +182,7 @@ export function createDining({getUser, requireLogin, report}) {
   async function openDish(id, target = '#dish-dialog-content') {
     const version = ++detailVersion;
     const container = $(target);
+    clearGifGrid();
     container.innerHTML = '<p role="status">Loading dish…</p>';
     if (target === '#dish-dialog-content' && !modal.open) modal.showModal();
     try {
@@ -137,7 +193,7 @@ export function createDining({getUser, requireLogin, report}) {
         const [unit,...name] = key.split('_');
         return `<div class="nutrition-row"><span>${escape(name.join(' '))}</span><strong>${escape(value)} ${escape(unit)}</strong></div>`;
       }).join('');
-      container.innerHTML = `<h2>${escape(dish.display_name || dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div class="dish-details"><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p>${scheduleMarkup(dish)}</div><div class="dish-reviews"><h3>Student reviews</h3><p>${escape(rating(dish))}</p><div class="trend" data-trend-dish="${id}"><p>How does it compare to usual today?</p><p><button type="button" data-trend-vote="1" aria-pressed="${dish.trend?.my_vote === 1}">👍 Better</button> <button type="button" data-trend-vote="0" aria-pressed="${dish.trend?.my_vote === 0}">😐 About average</button> <button type="button" data-trend-vote="-1" aria-pressed="${dish.trend?.my_vote === -1}">👎 Worse</button></p><p class="muted" data-trend-counts>${dish.trend?.better || 0} better · ${dish.trend?.average || 0} average · ${dish.trend?.worse || 0} worse</p></div>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score">${[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(own?.score) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="comment" maxlength="4000" rows="3">${escape(own?.comment || '')}</textarea></label><label>Image or Giphy link (optional)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}<h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}</div></div>`;
+      container.innerHTML = `<h2>${escape(dish.display_name || dish.name)}</h2><p>${escape(dish.description)}</p><p>${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join(' ')}</p><div class="dish-columns"><div class="dish-details"><details open><summary>Nutrition information</summary><div class="nutrition"><h3>Nutrition Facts</h3><p>Serving size: ${dish.serving_size_amount == null ? 'Not provided' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`}</p><div class="nutrition-row calories"><span>Calories</span><strong>${dish.calories == null ? 'Not provided' : escape(dish.calories)}</strong></div>${nutrition || '<p>No additional nutrient values provided.</p>'}</div></details><h3>Ingredients</h3><p>${escape(dish.ingredients || 'Not provided')}</p>${scheduleMarkup(dish)}</div><div class="dish-reviews"><h3>Student reviews</h3><p>${escape(rating(dish))}</p><div class="trend" data-trend-dish="${id}"><p>How does it compare to usual today?</p><p><button type="button" data-trend-vote="1" aria-pressed="${dish.trend?.my_vote === 1}">👍 Better</button> <button type="button" data-trend-vote="0" aria-pressed="${dish.trend?.my_vote === 0}">😐 About average</button> <button type="button" data-trend-vote="-1" aria-pressed="${dish.trend?.my_vote === -1}">👎 Worse</button></p><p class="muted" data-trend-counts>${dish.trend?.better || 0} better · ${dish.trend?.average || 0} average · ${dish.trend?.worse || 0} worse</p></div>${getUser() ? `<form class="review-form" data-dish="${id}"><label>Rating<select name="score">${[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(own?.score) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}</select></label><label>Comment<textarea name="comment" maxlength="4000" rows="3">${escape(own?.comment || '')}</textarea></label><label>Image or Giphy link (optional, shown with your review)<input name="media_url" type="url" value="${escape(own?.media_url || '')}" /></label><p class="media-picker-row"><button type="button" data-gif-search>Search GIFs</button></p><div class="media-preview" data-media-preview>${own?.media_url && imageSource(own.media_url) ? mediaMarkup(own.media_url, 'Your selected GIF') : ''}</div><div class="gif-picker" data-gif-picker hidden><div class="gif-search-row"><input type="search" data-gif-query placeholder="Search Giphy…" aria-label="Search Giphy" /><button type="button" data-gif-submit>Search</button><button type="button" data-gif-close>Close</button></div><p class="muted" data-gif-status role="status"></p><div class="gif-results" data-gif-results></div></div><button type="submit">${own ? 'Update' : 'Save'} review</button><p class="review-status" role="status"></p></form>` : `<button type="button" data-login-dish="${id}">Sign in to rate or comment</button>`}<h3>Ratings &amp; comments</h3>${data.reviews.map(reviewMarkup).join('') || '<p>No reviews yet. Be the first to leave one.</p>'}</div></div>`;
     } catch(error) { if(version === detailVersion) container.innerHTML=empty(error.message); }
   }
 
@@ -182,7 +238,7 @@ export function createDining({getUser, requireLogin, report}) {
   document.addEventListener('submit',async event=>{
     if(!event.target.matches('.review-form'))return;
     event.preventDefault();if(!getUser()){requireLogin('/reviews');return;}
-    const form=event.target, button=form.querySelector('button'), values=new FormData(form);
+    const form=event.target, button=form.querySelector('button[type="submit"]'), values=new FormData(form);
     button.disabled=true;
     try{await api('reviews/','POST',{dish:Number(form.dataset.dish),score:Number(values.get('score')),comment:values.get('comment'),media_url:values.get('media_url')});await openDish(form.dataset.dish,form.closest('#dish-page-content')?'#dish-page-content':'#dish-dialog-content');}
     catch(error){form.querySelector('.review-status').textContent=error.message;button.disabled=false;}
@@ -190,6 +246,9 @@ export function createDining({getUser, requireLogin, report}) {
   document.addEventListener('click',async event=>{
     const button=event.target.closest('button');if(!button)return;
     try{
+      if(button.dataset.gifSearch){const form=button.closest('.review-form'),box=form.querySelector('[data-gif-picker]'),opening=box.hidden;box.hidden=!opening;button.textContent=opening?'Hide GIF search':'Search GIFs';if(opening){box.querySelector('[data-gif-query]').focus();if(!box.dataset.loaded){box.dataset.loaded='1';renderGifGrid(box,box.querySelector('[data-gif-query]').value.trim());}}return;}
+      if(button.dataset.gifSubmit){const box=button.closest('[data-gif-picker]');renderGifGrid(box,box.querySelector('[data-gif-query]').value.trim());return;}
+      if(button.dataset.gifClose){const box=button.closest('[data-gif-picker]');box.hidden=true;box.closest('.review-form').querySelector('[data-gif-search]').textContent='Search GIFs';return;}
       if(button.dataset.menuMeal){meal=button.dataset.menuMeal;await loadMenu();}
       if(button.dataset.openDish)await openDish(button.dataset.openDish);
       if(button.dataset.loginDish){modal.close();requireLogin(`/dish?id=${button.dataset.loginDish}`);}
@@ -199,6 +258,14 @@ export function createDining({getUser, requireLogin, report}) {
       if(button.dataset.deleteSuggestion){await api(`suggestions/${button.dataset.deleteSuggestion}/`,'DELETE');await loadSuggestions();}
       if(button.dataset.editSuggestion){const data=await api('suggestions/');const suggestion=data.suggestions.find(s=>s.id===Number(button.dataset.editSuggestion));if(suggestion){editingSuggestion=suggestion.id;$('#suggestion').value=suggestion.content;$('#suggestion-form button').textContent='Update suggestion';$('#suggestion').focus();}}
     }catch(error){button.disabled=false;report(error.message);}
+  });
+  document.addEventListener('input',event=>{
+    if(event.target.matches('.review-form [name="media_url"]'))updateMediaPreview(event.target.closest('.review-form'));
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||!event.target.matches('[data-gif-query]'))return;
+    event.preventDefault();
+    renderGifGrid(event.target.closest('[data-gif-picker]'),event.target.value.trim());
   });
   async function loadPage(path){
     if(path==='/')metadata().catch(error=>report(error.message));
@@ -213,6 +280,6 @@ export function createDining({getUser, requireLogin, report}) {
     if(path==='/suggestions')await loadSuggestions();
     if(path==='/recommendations')await loadRecommendations();
   }
-  function reset(){detailVersion++;pageVersion++;modal.close();editingSuggestion=null;$('#suggestion-form').reset();$('#suggestion-form button').textContent='Submit suggestion';}
+  function reset(){detailVersion++;pageVersion++;modal.close();editingSuggestion=null;clearGifGrid();$('#suggestion-form').reset();$('#suggestion-form button').textContent='Submit suggestion';}
   return {loadPage,reset};
 }

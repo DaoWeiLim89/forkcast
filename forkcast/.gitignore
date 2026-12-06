@@ -10,6 +10,9 @@ venv/
 # Secrets
 .env
 
+# Shared Giphy search cache
+.cache/
+
 # Django
 # removed the dbsqlite for now
 /staticfiles/

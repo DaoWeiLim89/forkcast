@@ -23,6 +23,7 @@ from django.views.static import serve
 from users.views import survey
 from dining import api as dining_api
 from feedback import api as feedback_api
+from giphy import api as giphy_api
 from recommendations.views import index as recommendations
 from plates import api as plates_api
 
@@ -37,6 +38,7 @@ urlpatterns = [
     path("api/suggestions/", feedback_api.suggestions),
     path("api/suggestions/<int:pk>/", feedback_api.suggestion_detail),
     path("api/suggestions/<int:pk>/vote/", feedback_api.vote),
+    path("api/giphy/v1/<path:endpoint>", giphy_api.proxy),
     path("api/recommendations/", recommendations),
     path("api/plates/", plates_api.plates),
     path("api/plates/watchlist/", plates_api.watchlist),

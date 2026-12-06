@@ -141,6 +141,14 @@ RECOMMENDER = {
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 PLATE_PHOTO_MODEL = os.getenv("PLATE_PHOTO_MODEL", "")
 
+# Optional Giphy search for review GIFs. The key stays server-side (see giphy/api.py).
+GIPHY_API_KEY = os.getenv("GIPHY_API_KEY", "")
+GIPHY_RATING = os.getenv("GIPHY_RATING", "pg-13")
+# Results are cached for an hour and upstream calls are capped per clock hour so
+# the configured key stays inside Giphy's request quota (100/hour by default).
+GIPHY_CACHE_SECONDS = int(os.getenv("GIPHY_CACHE_SECONDS", "3600"))
+GIPHY_HOURLY_BUDGET = int(os.getenv("GIPHY_HOURLY_BUDGET", "100"))
+
 
 # Default primary key type.
 # Set before the first migration: changing it afterwards is a painful migration.
@@ -155,6 +163,19 @@ REST_FRAMEWORK = {
     ],
     # Only views that opt in are throttled (the paid AI photo assist).
     "DEFAULT_THROTTLE_RATES": {"photo_assist": os.getenv("PHOTO_ASSIST_RATE", "30/day")},
+}
+
+
+# Giphy search cache. File-based rather than the default in-memory cache so the
+# per-hour request budget is shared by every Gunicorn worker instead of being
+# counted once per process.
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "giphy": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": os.getenv("GIPHY_CACHE_DIR", str(BASE_DIR / ".cache" / "giphy")),
+        "OPTIONS": {"MAX_ENTRIES": 500},
+    },
 }
 
 

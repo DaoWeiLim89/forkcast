@@ -43,6 +43,14 @@ much as real ones and fade with age. Remove all of them with `seed_synthetic --c
 Add `ANTHROPIC_API_KEY=...` to the same env file the service uses (`forkcast/.env` by default).
 Without it, the "Fill in dishes from photo" button is simply hidden.
 
+GIF search in reviews is also optional. Create a key at <https://developers.giphy.com/> and add
+`GIPHY_API_KEY=...` to the same env file. Without it, the review form's "Search GIFs" button
+returns "GIF search is not configured." `GIPHY_RATING` defaults to `pg-13`. Giphy quotas are
+per-hour API requests: `GIPHY_CACHE_SECONDS` (default `3600`) caches repeated searches and
+`GIPHY_HOURLY_BUDGET` (default `100`) caps upstream calls. The proxy uses a shared file cache
+(`GIPHY_CACHE_DIR`, default `forkcast/.cache/giphy`), so the budget is counted across Gunicorn
+workers.
+
 ## 4. Frontend and restart
 
 ```sh
