@@ -9,7 +9,9 @@ const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const empty = text => `<p class="empty">${escape(text)}</p>`;
 const rating = dish => dish.average_rating == null ? 'No ratings yet' : `${Number(dish.average_rating).toFixed(1)} / 5 · ${dish.rating_count} rating${dish.rating_count === 1 ? '' : 's'}`;
-const dishRow = dish => `<button type="button" class="dish-row" data-open-dish="${dish.id}"><span><strong>${escape(dish.display_name || dish.name)}</strong><span class="dish-labels">${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join('')}</span></span><span class="muted">${dish.serving_size_amount == null ? '' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)} · `}${dish.calories == null ? '' : `${escape(dish.calories)} cal`} <span aria-hidden="true">›</span></span></button>`;
+const calories = dish => [dish.serving_size_amount == null ? '' : `${escape(dish.serving_size_amount)} ${escape(dish.serving_size_unit)}`, dish.calories == null ? '' : `${escape(dish.calories)} cal`].filter(Boolean).join(' · ');
+const dishRating = dish => dish.average_rating == null ? '' : `<span class="dish-rating" title="Average of ${dish.rating_count} rating${dish.rating_count === 1 ? '' : 's'}"><span aria-hidden="true">★</span> ${Number(dish.average_rating).toFixed(1)} <span class="muted">(${dish.rating_count})</span></span>`;
+const dishRow = dish => { const cal = calories(dish); return `<button type="button" class="dish-row" data-open-dish="${dish.id}"><span><strong>${escape(dish.display_name || dish.name)}</strong><span class="dish-labels">${(dish.labels || []).map(label => `<span class="tag">${escape(label)}</span>`).join('')}${cal ? `<span class="dish-calories">${cal}</span>` : ''}</span></span><span class="dish-side">${dishRating(dish)} <span aria-hidden="true">›</span></span></button>`; };
 
 export function createDining({getUser, requireLogin, report}) {
   let meta = null, metadataPromise = null, meal = 'Dinner', offset = 0, query = '';
